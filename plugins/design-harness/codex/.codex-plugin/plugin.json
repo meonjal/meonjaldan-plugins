@@ -1,0 +1,10 @@
+{
+  "name": "design-harness",
+  "version": "0.2.0",
+  "description": "제품 화면 대안을 여러 개 만들어 실제 브라우저에서 비교하고 다듬는 디자인 하네스",
+  "author": {
+    "name": "meonjal"
+  },
+  "license": "MIT",
+  "skills": "./skills/"
+}

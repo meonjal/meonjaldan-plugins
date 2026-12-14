@@ -1,0 +1,14 @@
+{
+  "name": "meonjaldan",
+  "owner": { "name": "meonjal" },
+  "metadata": {
+    "description": "먼잘단 팀이 Claude Code와 Codex에서 함께 쓰는 플러그인"
+  },
+  "plugins": [
+    {
+      "name": "design-harness",
+      "source": "./plugins/design-harness/claude",
+      "description": "제품 화면 대안을 여러 개 만들어 실제 브라우저에서 비교하고 다듬는 디자인 하네스"
+    }
+  ]
+}

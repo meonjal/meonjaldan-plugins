@@ -1,0 +1,12 @@
+{
+  "name": "meonjaldan",
+  "interface": { "displayName": "먼잘단 플러그인" },
+  "plugins": [
+    {
+      "name": "design-harness",
+      "source": { "source": "local", "path": "./plugins/design-harness/codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

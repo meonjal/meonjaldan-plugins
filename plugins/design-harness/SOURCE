@@ -1,0 +1,4 @@
+repo: meonjal/29th-Team-MEONJALDAN-designharness
+commit: 1fc03171516ec90e78597e72a7420c7474c63a94
+claude: integrations/claude -> plugins/design-harness/claude
+codex: integrations/codex -> plugins/design-harness/codex
