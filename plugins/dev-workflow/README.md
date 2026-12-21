@@ -44,7 +44,7 @@ codex plugin add dev-workflow@meonjaldan
 | --- | --- | --- | --- |
 | [`plan-issue`](./skills/plan-issue/SKILL.md) | 기획서와 시안으로 이슈를 만들거나, 답변을 받아 스펙을 확정할 때 | GitHub 이슈, 필요하면 ADR | 안 해요 |
 | [`implement-issue`](./skills/implement-issue/SKILL.md) | 확정된 이슈를 구현하거나 `NEEDS_FIX`를 고칠 때 | 작업 브랜치와 커밋 | 해요 |
-| [`figma-ui-sync`](./skills/figma-ui-sync/SKILL.md) | 화면을 시안과 똑같이 맞출 때 | 맞춘 UI와 비교 스크린샷 | 해요 |
+| [`figma-ui-sync`](./skills/figma-ui-sync/SKILL.md) | 화면을 시안과 똑같이 맞출 때 | 맞춘 UI, 토큰 대조표, 비교 스크린샷 | 해요 |
 | [`multi-review`](./skills/multi-review/SKILL.md) | 버그·구조·보안과 성능·테스트를 깊게 볼 때 | `P0`~`P2` 결함 목록 | 안 해요 |
 | [`diff-brief`](./skills/diff-brief/SKILL.md) | 무엇이 바뀌었는지 빠르게 훑을 때 | 파일별 한 줄 요약 | 안 해요 |
 | [`verify-issue`](./skills/verify-issue/SKILL.md) | 완료 조건을 확인하고 PR을 올릴 때 | `READY` 또는 `NEEDS_FIX` 보고서, PR | 안 해요 |
