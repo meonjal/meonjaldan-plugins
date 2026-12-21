@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "이슈 플래닝(Notion·Figma·ADR·Mixpanel) → 구현 → Figma UI 싱크(Visual QA) → 멀티 에이전트 리뷰 → 변경 파일 1줄 브리핑 → 독립 검증·PR 생성까지 이어지는 AI-native 개발 워크플로우",
   "author": {
     "name": "meonjal"
