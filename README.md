@@ -62,7 +62,7 @@ scripts/sync-design-harness.sh      # design-harness 원본에서 다시 가져�
 1. `plugins/<이름>/`에 플러그인 폴더를 만들어요. 스킬은 `skills/<스킬>/SKILL.md`에 두고 머리말에 `name`과 `description`을 써요.
 2. `.claude-plugin/marketplace.json`과 `.agents/plugins/marketplace.json`에 같은 이름으로 추가해요.
 3. 내용을 바꿨으면 두 매니페스트(`plugin.json`)의 `version`을 올려요. 버전이 같으면 이미 설치한 사람에게 갱신되지 않을 수 있어요.
-4. 검사를 통과시켜요.
+4. 검사를 통과시켜요. 지운 스킬의 이름이 문서에 남아 있으면 여기서 알려 줘요.
 
 ```sh
 node scripts/check.mjs

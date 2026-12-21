@@ -2,7 +2,7 @@
 // Claude·Codex 마켓플레이스 목록이 서로 맞는지, 가리키는 플러그인 폴더가 올바른지 검사한다.
 // 실행: node scripts/check.mjs
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const errors = [];
@@ -30,6 +30,44 @@ function checkSkills(dir, label) {
     const head = readFileSync(join(root, file), 'utf8').match(/^---\n([\s\S]*?)\n---/);
     if (!head || !/^name:\s*\S/m.test(head[1]) || !/^description:\s*\S/m.test(head[1])) {
       errors.push(`${label}: ${file} 머리말에 name과 description이 필요합니다`);
+    }
+  }
+}
+
+const textFiles = (path) => {
+  if (statSync(path).isFile()) return /\.(md|json|svg)$/.test(path) ? [path] : [];
+  return readdirSync(path)
+    .filter((name) => name !== 'node_modules')
+    .flatMap((name) => textFiles(join(path, name)));
+};
+
+// 스킬을 부르는 표현("X 사용)", `X #번호`, skills/X/, /플러그인:X)에서 이름을 모아,
+// 폴더가 없는 스킬이면 그 이름이 남은 줄을 모두 알려 준다.
+function checkSkillReferences(dir, pluginName) {
+  const skillsDir = join(root, dir, 'skills');
+  if (!existsSync(skillsDir)) return;
+  const files = [...textFiles(join(root, dir)), join(root, 'README.md'), join(root, '.claude-plugin/marketplace.json')];
+  const patterns = [
+    /([a-z]+(?:-[a-z]+)+) 사용[),]/g,
+    /`([a-z]+(?:-[a-z]+)+) #/g,
+    /\bskills\/([a-z]+(?:-[a-z]+)*)\//g,
+    new RegExp(`/${pluginName}:([a-z]+(?:-[a-z]+)*)`, 'g'),
+  ];
+  const missing = new Set();
+  for (const file of files.filter((f) => f.startsWith(join(root, dir)))) {
+    const text = readFileSync(file, 'utf8');
+    for (const pattern of patterns) {
+      for (const [, name] of text.matchAll(pattern)) {
+        if (!existsSync(join(skillsDir, name, 'SKILL.md'))) missing.add(name);
+      }
+    }
+  }
+  for (const name of missing) {
+    const word = new RegExp(`(?<![a-z-])${name}(?![a-z-])`);
+    for (const file of files) {
+      readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+        if (word.test(line)) errors.push(`${relative(root, file)}:${i + 1}: 없는 스킬 "${name}"을 언급합니다`);
+      });
     }
   }
 }
@@ -76,6 +114,9 @@ if (claude && codex) {
       if (!entry[key]) errors.push(`Codex ${entry.name}: ${key}가 필요합니다`);
     }
     checkPlugin(entry, 'Codex', '.codex-plugin/plugin.json');
+    // design-harness는 원본 레포의 복사본이라 여기서 고칠 수 없으므로 검사하지 않는다.
+    const path = localPath(entry.source);
+    if (path && entry.name !== 'design-harness') checkSkillReferences(path, entry.name);
   }
 }
 
