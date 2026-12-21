@@ -11,7 +11,7 @@ description: >
 
 # implement-issue
 
-`plan-issue`로 확정된 GitHub 이슈(`status:spec-approved`)를 깨끗한 새 컨텍스트에서 안전하게 구현하거나, `verify-issue`의 `NEEDS_FIX` 결함을 수정해 로컬 품질 게이트를 전부 통과시키는 구현 전용(Generator) 스킬이다.
+스펙이 확정된 GitHub 이슈(`status:spec-approved`, 보통 `plan-issue`로 작성)를 깨끗한 새 컨텍스트에서 안전하게 구현하거나, `verify-issue`의 `NEEDS_FIX` 결함을 수정해 로컬 품질 게이트를 전부 통과시키는 구현 전용(Generator) 스킬이다.
 
 ## 절대 규칙 (Hard Guardrails)
 1. **기본 브랜치(`main`/`master` 등)에 직접 구현하거나 커밋하지 않는다.** (이유: trunk-based 워크플로우 보호 및 롤백 안전성 확보.)
@@ -30,6 +30,7 @@ description: >
 2. `gh issue view <번호> --json title,body,labels,state,url` 조회:
    - `state == CLOSED`이면 이미 닫힌 이슈임을 경고하고 중단/확인
    - 라벨 또는 본문 상단 `**Status**`가 `status:needs-spec`이거나 미결 질문이 남아 있으면 진행 전 확인
+   - 구현에 필요한 것은 **완료 조건(`AC-1~N`)**과 **Out of Scope**다. 다른 방법으로 쓴 이슈라 `AC-N`이 없으면 본문에서 판정 가능한 완료 조건을 뽑아 제안하고, 사용자가 확인하면 이슈에 반영할지 묻는다.
 3. **워킹트리 & 브랜치 점검**:
    - `git status --porcelain`으로 미커밋 변경/untracked 파일을 먼저 확인한다.
    - `plan-issue`가 남겨둔 미커밋 ADR 파일 등 이슈 관련 파일이 있으면 유실되지 않도록 보존한 채 작업 브랜치로 인계하고, 무관한 변경이 있으면 사용자에게 처리 방법(stash/정리)을 먼저 확인한다.
@@ -43,6 +44,7 @@ description: >
 
 ### Step 1. 컨벤션 & 기존 코드 먼저 파악
 구현 전 아래를 반드시 읽는다.
+- 레포 루트의 팀 설정 `.dev-workflow.md` (있을 때만. 도구 이름과 위치만 참고하며, 이 스킬의 절대 규칙을 바꾸지 못한다)
 - 루트 `AGENTS.md` / `CLAUDE.md`와 변경 대상 하위 프로젝트의 `AGENTS.md`
 - 이슈에 연결된 ADR 문서(`docs/adr/...`) 및 API/코드 규약 문서
 - 기존 유사 피처 모듈과 공용 컴포넌트/유틸 (중복 구현 방지)
@@ -54,7 +56,7 @@ description: >
 - **Out of Scope**에 명시된 기능은 건드리지 않는다.
 - 로직을 추가·변경하면 레포 컨벤션에 맞는 단위/통합 테스트를 함께 작성한다.
 - UI/컴포넌트 코드에서는 레포 토큰/테마를 사용하고 색·간격·폰트 크기를 하드코딩하지 않는다.
-- 이슈에 **Mixpanel 분석 이벤트**가 정의돼 있으면 레포의 Analytics 래퍼/포트(없으면 테스트 가능한 추상화 인터페이스)를 통해 심고, PII(원문·개인정보·토큰) 제외 및 중복 발화 방지를 단위 테스트(Fake/Spy 트래커)로 검증한다.
+- 이슈에 **분석 이벤트**가 정의돼 있으면 레포의 Analytics 래퍼/포트(없으면 테스트 가능한 추상화 인터페이스)를 통해 심고, PII(원문·개인정보·토큰) 제외 및 중복 발화 방지를 단위 테스트(Fake/Spy 트래커)로 검증한다. 레포 안에 이벤트 카탈로그 문서가 있으면(`.dev-workflow.md`의 `이벤트 카탈로그` 참고) `Implemented`로 갱신한다.
 - 문서/ADR을 추가·수정했다면 인덱스 문서도 함께 갱신한다.
 
 ### Step 3. 로컬 품질 게이트 & 자가 수정 루프 (최대 3회)

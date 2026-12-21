@@ -13,7 +13,7 @@
     {
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
-      "description": "이슈 플래닝(Notion·Figma·ADR·Mixpanel) → 구현 → Figma UI 싱크(Visual QA) → 멀티 에이전트 리뷰 → 변경 파일 1줄 브리핑 → 독립 검증·PR 생성까지 이어지는 AI-native 개발 워크플로우"
+      "description": "이슈 플래닝(기획서·디자인·ADR·분석 이벤트) → 구현 → Figma UI 싱크(Visual QA) → 멀티 에이전트 리뷰 → 변경 파일 1줄 브리핑 → 독립 검증·PR 생성까지 이어지는 AI-native 개발 워크플로우"
     }
   ]
 }

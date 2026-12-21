@@ -27,7 +27,7 @@ codex plugin add dev-workflow@meonjaldan
 이슈 하나를 처음부터 끝까지 진행하면 이런 순서예요. Codex에서는 `/dev-workflow:` 대신 `$`를 붙여요. 예: `$plan-issue`
 
 ```text
-/dev-workflow:plan-issue <Notion 링크> <Figma 링크>     # 이슈 #11이 만들어져요
+/dev-workflow:plan-issue <기획서 링크> <디자인 링크>   # 이슈 #11이 만들어져요
 
 # 새 세션
 /dev-workflow:implement-issue #11
@@ -60,21 +60,53 @@ codex plugin add dev-workflow@meonjaldan
 | `status:needs-spec` | PM이나 디자이너에게 확인할 질문이 남았어요 | 답변을 받은 뒤 `plan-issue #번호` |
 | `status:spec-approved` | 스펙이 확정됐어요 | 새 세션에서 `implement-issue #번호` |
 
+## 팀 설정
+
+팀마다 다른 도구는 스킬이 아니라 작업 레포 루트의 `.dev-workflow.md`에 적어요. 파일이 없어도 동작하고, 쓰지 않는 줄은 지우면 돼요.
+
+```md
+# dev-workflow 설정
+
+- 기획서: Notion
+- 디자인: Figma
+- 분석 도구: Mixpanel
+- 이벤트 카탈로그: docs/analytics/event-catalog.md
+- 질문 채널: Slack #채널이름
+- 질문 중계 API: 주소 `MEONJALDAN_API_URL`, 키 `MEONJALDAN_API_KEY`
+```
+
+중계 API의 주소와 키는 각자 환경 변수로 설정하고, 파일에는 **변수 이름만** 적어요. 주소에는 `/api/v1`까지 넣어요. 항목별 설명은 [설정 양식](./skills/plan-issue/references/config-template.md)에 있어요.
+
+## 스킬 바꾸기
+
+스킬끼리는 파일을 공유하지 않고 이슈에 적힌 내용으로만 이어져요. 아래 약속만 지키면 한 단계를 다른 스킬이나 직접 쓴 이슈로 바꿔도 돼요.
+
+| 약속 | 쓰는 쪽 | 읽는 쪽 |
+| --- | --- | --- |
+| 완료 조건 `AC-1`~`AC-N` | 계획 | 구현, 검증 |
+| `Out of Scope` | 계획 | 구현, 검증 |
+| `status:needs-spec`, `status:spec-approved` | 계획 | 구현, 검증 |
+| `READY`, `NEEDS_FIX`와 고칠 파일 위치 | 검증 | 구현 |
+
+- **하나만 가져가기**: `skills/<스킬>/` 폴더를 통째로 복사해요.
+- **빼기**: 폴더를 지우고 `node scripts/check.mjs`를 실행해요. 지운 스킬을 아직 언급하는 곳을 알려 줘요.
+- **넣기**: `skills/<스킬>/SKILL.md`를 만들고 이 문서의 [스킬](#스킬) 표에 소개를 추가해요.
+
 ## 준비물
 
 | 도구 | 쓰는 곳 | 없으면 |
 | --- | --- | --- |
 | GitHub CLI(`gh`) 로그인 | 이슈·PR 조회와 생성 | 이슈 내용을 붙여넣고, 결과는 복사해서 써요 |
-| Notion 연결(MCP) | 기획서 읽기 | 기획 내용을 붙여넣어요 |
+| Notion 같은 기획서 도구 연결(MCP) | 기획서 읽기 | 기획 내용을 붙여넣어요 |
 | Figma 연결(MCP) | 시안 읽기 | 스크린샷과 수치를 직접 전달해요 |
-| `MEONJALDAN_API_KEY` 환경 변수 또는 Slack 연결 | 확인 질문을 Slack으로 보내고 답글 읽기 | 복사해서 보낼 메시지를 만들어 줘요 |
+| Slack 같은 메신저 연결 또는 질문 중계 API | 확인 질문을 보내고 답글 읽기 | 복사해서 보낼 메시지를 만들어 줘요 |
 | 시뮬레이터·에뮬레이터·브라우저 | 실제 화면을 시안과 비교 | 수치만 비교하고 화면 비교는 건너뛰어요 |
 
 Figma 링크에는 `node-id`가 있어야 해요. Figma에서 화면을 선택하고 링크를 복사하면 들어가요.
 
 ## 꼭 지키는 규칙
 
-- **먼저 물어봐요.** 이슈 생성, 푸시, PR 생성, 댓글, Slack 전송은 내용을 보여 주고 승인을 받은 뒤에 해요.
+- **먼저 물어봐요.** 이슈 생성, 푸시, PR 생성, 댓글, 메시지 전송은 내용을 보여 주고 승인을 받은 뒤에 해요.
 - **`main`에 직접 커밋하지 않아요.** 항상 작업 브랜치에서 구현하고 git hook을 건너뛰지 않아요.
 - **끝없이 고치지 않아요.** 같은 검사가 3번 실패하면 멈추고 원인을 알려요. 화면 비교 후 수정은 2번까지만 해요.
 - **추측으로 통과시키지 않아요.** 검증 결과에는 파일 위치나 실행 결과를 근거로 붙여요.

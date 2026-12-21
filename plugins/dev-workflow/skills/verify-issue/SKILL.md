@@ -31,6 +31,7 @@ description: >
 2. **이슈 상태 및 AC 조회**:
    - `gh issue view <번호> --json title,body,labels,state,url` 조회 (`gh` 미사용 환경이면 이슈 AC 목록을 채팅에 붙여넣어 달라고 Fallback 안내)
    - `state == CLOSED`이거나 라벨/본문 상단 `**Status**`가 `status:needs-spec`이면 사전 경고하고 진행 여부를 확인한다.
+   - 이슈에 `AC-N` 형식의 완료 조건이 없으면 본문에서 판정 가능한 조건을 뽑아 `AC-1~N`으로 제시하고, 사용자가 확인한 목록으로만 감사한다. (이슈 본문은 수정하지 않는다)
 
 ---
 
@@ -41,7 +42,7 @@ description: >
 - **AC 1:1 대조**: 이슈의 AC-1 ~ AC-N 각각이 실제 구현과 테스트에 반영되었는지 파일·라인 단위로 확인
 - **Out of Scope 준수**: 범위 밖 코드나 불필요한 파일이 섞이지 않았는지 확인
 - **명세 ↔ 구현 일치**: 공용 컴포넌트/API 명세와 실제 구현의 이름·파라미터·기본값·계약 일치 여부 확인
-- **Mixpanel 이벤트 감사 (이슈에 정의된 경우)**: 이벤트명·프로퍼티·트리거 시점이 이슈 표와 1:1 일치하는지, PII(원문·이메일·토큰) 유출이나 리렌더 중복 발화가 없는지, 테스트로 검증됐는지 확인
+- **분석 이벤트 감사 (이슈에 정의된 경우)**: 이벤트명·프로퍼티·트리거 시점이 이슈 표와 1:1 일치하는지, PII(원문·이메일·토큰) 유출이나 리렌더 중복 발화가 없는지, 테스트로 검증됐는지 확인
 - **경계·토큰·리소스 무결성**: 모듈 경계 위반, UI 하드코딩(색·간격·폰트 크기), 생성물 불일치, 추가된 에셋/리소스의 번들 등록 및 컴파일 가능 여부 확인
 
 ### Step 2. CI 게이트 직접 실행
@@ -64,4 +65,4 @@ description: >
 2. `gh` 미사용 환경이면 PR 제목·본문(또는 재검증 코멘트)을 채팅에 복붙용 마크다운으로 출력하고 종료한다. `gh`가 가능하면 `gh pr view --json number,url,state`로 현재 브랜치에 열린 PR이 이미 있는지 확인한다.
    - **기존 열린 PR 없음**: 레포의 `.github/pull_request_template.md`(없으면 `references/report-and-pr-template.md`) 포맷으로 `gh pr create --title "..." --body-file - <<'EOF'` 실행 (`Closes #<번호>` + AC/CI 검증 결과 + 수동 확인 항목 포함)
    - **기존 열린 PR 있음**: `gh pr comment <PR번호> --body-file - <<'EOF'`로 재검증 감사 결과 요약 코멘트 등록
-3. 생성 또는 갱신된 PR URL을 출력한다. 이슈에 Mixpanel 이벤트가 포함돼 있고 Notion 이벤트 카탈로그 DB에 접근 가능하면, 사용자 확인 후 `Event Name` 기준으로 DB 행을 Upsert(`Implemented` / `Verified` + PR 링크 + JSON 예시)하고 종료한다. (Notion 미연결 시 복붙용 표 출력)
+3. 생성 또는 갱신된 PR URL을 출력한다. 이슈에 분석 이벤트가 있고 레포 루트 `.dev-workflow.md`의 `이벤트 카탈로그`가 접근 가능한 외부 DB(Notion 등)를 가리키면, 사용자 확인 후 `Event Name` 기준으로 행을 Upsert(`Implemented` / `Verified` + PR 링크 + JSON 예시)하고 종료한다. (접근할 수 없으면 복붙용 표 출력, 외부 카탈로그 설정이 없으면 생략)
