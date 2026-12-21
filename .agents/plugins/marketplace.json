@@ -13,6 +13,12 @@
       "source": { "source": "local", "path": "./plugins/dev-workflow" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
+    },
+    {
+      "name": "feed-maker",
+      "source": { "source": "local", "path": "./plugins/feed-maker" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
     }
   ]
 }

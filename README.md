@@ -28,6 +28,7 @@ codex plugin add design-harness@meonjaldan
 | --- | --- | --- |
 | `design-harness` | 제품 화면 대안을 여러 개 만들어 실제 브라우저에서 비교하고 다듬어요 | Claude `/design-harness:design-harness`, Codex `$design-harness` |
 | [`dev-workflow`](plugins/dev-workflow/README.md) | 이슈 플래닝(`plan-issue`) → 구현(`implement-issue`) → 피그마 싱크(`figma-ui-sync`) → 멀티 리뷰(`multi-review`) → 변경 요약(`diff-brief`) → 최종 검증·PR(`verify-issue`) | Claude `/dev-workflow:<스킬>`, Codex `$<스킬>` |
+| [`feed-maker`](plugins/feed-maker/README.md) | 브랜드 설정에 맞춰 인스타그램 피드(기능 설명·질문·카드뉴스·공지) 이미지와 캡션을 만들어요 | Claude `/feed-maker:feed-maker`, Codex `$feed-maker` |
 
 ### design-harness 사용 전 준비
 
