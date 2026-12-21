@@ -9,6 +9,11 @@
       "name": "design-harness",
       "source": "./plugins/design-harness/claude",
       "description": "제품 화면 대안을 여러 개 만들어 실제 브라우저에서 비교하고 다듬는 디자인 하네스"
+    },
+    {
+      "name": "dev-workflow",
+      "source": "./plugins/dev-workflow",
+      "description": "이슈 플래닝(Notion·Figma·ADR·Mixpanel) → 구현 → Figma UI 싱크(Visual QA) → 멀티 에이전트 리뷰 → 변경 파일 1줄 브리핑 → 독립 검증·PR 생성까지 이어지는 AI-native 개발 워크플로우"
     }
   ]
 }

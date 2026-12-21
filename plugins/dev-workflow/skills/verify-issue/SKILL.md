@@ -1,0 +1,67 @@
+---
+name: verify-issue
+description: >
+  구현이 끝난 브랜치나 기존 PR을 독립된 검증자(Evaluator) 관점에서 GitHub 이슈(#번호 또는 URL)의
+  완료 조건(AC-1~N)·Out of Scope·레포 CI 게이트와 1:1 대조 감사하고, 통과(READY) 시 신규 PR을 생성하거나 기존 PR에 검증 결과를 반영한다.
+  구현 완료 후 검증하거나("이슈 #11 검증해줘", "verify issue #11", "AC 체크하고 PR 올려줘", "머지 전 최종 감사", "PR 재검증해줘")
+  이슈 완료 조건 기준의 독립 리뷰 리포트가 필요할 때 반드시 사용한다.
+  단, 실제 코드 수정·버그 패치(implement-issue 사용), 이슈 AC 없는 심층 멀티 코드 리뷰(multi-review 사용), 신규 기획·이슈 생성(plan-issue 사용)에는 사용하지 않는다.
+---
+
+# verify-issue
+
+구현 세션(Generator)과 분리된 독립 컨텍스트에서 **이슈의 완료 조건(AC) 충족 여부 + CI 게이트 + 실동작/명세 일치**를 냉정하게 감사하고, 통과 시 PR 생성 또는 기존 PR 갱신까지 수행하는 검증 전용(Evaluator) 스킬이다.
+
+## 절대 규칙 (Hard Guardrails)
+1. **프로덕션·테스트·문서 파일을 절대 수정하지 않는다.** (이유: 검증자가 직접 코드를 고치면 독립 평가의 객관성이 무너진다. 결함이 있으면 파일·라인과 원인을 명시해 `NEEDS_FIX`로 반려한다.)
+2. **추측으로 PASS를 주지 않는다.** 모든 AC 항목은 실제 코드(파일:라인) 또는 직접 실행한 명령어 출력으로 근거를 제시한다.
+   - 구현 누락·오류는 `PARTIAL` 또는 `FAIL`로 판정한다.
+   - 현재 실행 환경 제약(예: 헤드리스 서버에서 GUI 시뮬레이터/브라우저 미지원)으로 실동작만 못 돌린 항목은 정적·단위·빌드 검증 근거가 충분할 때 **`SKIPPED (환경 제약)`**으로 표기한다.
+3. **미커밋/untracked 파일과 생성물 일치를 반드시 점검한다.** untracked 신규 파일도 감사 대상에 포함하되, `READY` 판정 후 Push/PR 전에는 **clean working tree(모든 변경 커밋 완료)**가 필수다.
+4. **사용자 확인 없이 `git push`, `gh pr create`, `gh pr comment`를 실행하지 않는다.** 감사 보고서를 먼저 제시하고 사용자 승인을 받은 뒤 실행한다.
+5. **레퍼런스 경로**: `references/report-and-pr-template.md`는 현재 작업 레포가 아니라 **이 스킬이 설치된 디렉토리(`SKILL.md`와 같은 위치)** 기준이다. Step 3(감사 보고서)와 Step 4(PR 생성/갱신) 시점에 읽어 사용한다.
+
+## Pre-flight Check
+1. **Git 상태 및 기준 브랜치 확인**:
+   - `gh repo view --json nameWithOwner,defaultBranchRef`로 기본 브랜치(`<default>`) 확인
+   - `git fetch origin`으로 원격 최신 기준 동기화 (오프라인/오류 시 로컬 `<default>` 기준임을 명시)
+   - `git branch --show-current`, `git status --porcelain`, `git log --oneline origin/<default>..HEAD` 확인
+   - 현재 브랜치가 기본 브랜치(`<default>`)이면 검증 대상 작업 브랜치로 전환이 필요함을 알린다. (PR 번호만 전달된 경우 `gh pr checkout <PR번호>` 또는 대상 브랜치 확인)
+   - 커밋과 미커밋 변경이 모두 0건(빈 diff)이면 감사 대상 변경이 없음을 알리고 중단한다.
+2. **이슈 상태 및 AC 조회**:
+   - `gh issue view <번호> --json title,body,labels,state,url` 조회 (`gh` 미사용 환경이면 이슈 AC 목록을 채팅에 붙여넣어 달라고 Fallback 안내)
+   - `state == CLOSED`이거나 라벨/본문 상단 `**Status**`가 `status:needs-spec`이면 사전 경고하고 진행 여부를 확인한다.
+
+---
+
+## 실행 절차
+
+### Step 1. 변경 범위 및 정합성 정적 감사
+`git diff origin/<default>...HEAD --stat`와 `git status --porcelain`(미커밋·untracked 신규 파일 포함)으로 전체 변경 파일을 파악하고 직접 읽어 감사한다.
+- **AC 1:1 대조**: 이슈의 AC-1 ~ AC-N 각각이 실제 구현과 테스트에 반영되었는지 파일·라인 단위로 확인
+- **Out of Scope 준수**: 범위 밖 코드나 불필요한 파일이 섞이지 않았는지 확인
+- **명세 ↔ 구현 일치**: 공용 컴포넌트/API 명세와 실제 구현의 이름·파라미터·기본값·계약 일치 여부 확인
+- **Mixpanel 이벤트 감사 (이슈에 정의된 경우)**: 이벤트명·프로퍼티·트리거 시점이 이슈 표와 1:1 일치하는지, PII(원문·이메일·토큰) 유출이나 리렌더 중복 발화가 없는지, 테스트로 검증됐는지 확인
+- **경계·토큰·리소스 무결성**: 모듈 경계 위반, UI 하드코딩(색·간격·폰트 크기), 생성물 불일치, 추가된 에셋/리소스의 번들 등록 및 컴파일 가능 여부 확인
+
+### Step 2. CI 게이트 직접 실행
+레포의 `.github/workflows/ci.yml`과 프로젝트 매니페스트를 참고해 핵심 검증 명령을 직접 실행한다.
+- 포맷·문서·경계·계약 검사 (레포에 존재하는 항목 모두)
+- `lint`, `typecheck`, `test`, `build` (영향 프로젝트 전체)
+- 해당 시 E2E 테스트 및 실동작 확인 (시뮬레이터, 로컬 서버, 브라우저 등 — 환경 제약으로 실행 불가하면 사유를 `SKIPPED`로 기록)
+
+### Step 3. 독립 감사 보고서 출력
+이 스킬 디렉토리의 `references/report-and-pr-template.md` 포맷에 맞춰 보고한다.
+- **AC-1 ~ AC-N 판정표** (`PASS` / `SKIPPED (환경 제약)` / `PARTIAL` / `FAIL` + 근거)
+- **CI 게이트 실행 결과표**
+- **결함 목록** (Blocker vs 경미한 개선 권장)
+- **최종 판정**:
+  - 모든 AC가 `PASS`(또는 환경 제약 `SKIPPED`만 존재)이고 실행 가능한 CI 게이트가 전부 통과(환경 제약 `SKIPPED`만 허용), 워킹트리가 clean → **`READY`** *(환경 제약 `SKIPPED`가 있으면 수동 확인 체크리스트를 함께 명시)*
+  - 하나라도 `FAIL`/`PARTIAL`이거나 CI 실패, 또는 미커밋 변경 잔존 → **`NEEDS_FIX`** (*"`implement-issue #<번호>`로 지적 항목을 수정한 뒤 다시 `verify-issue #<번호>`를 실행하세요."* 안내)
+
+### Step 4. PR 생성 또는 기존 PR 갱신 (`READY` 판정 + 사용자 승인 시)
+1. 미푸시 커밋이 있으면 사용자 확인 후 `git push -u origin <현재 브랜치>` 실행
+2. `gh` 미사용 환경이면 PR 제목·본문(또는 재검증 코멘트)을 채팅에 복붙용 마크다운으로 출력하고 종료한다. `gh`가 가능하면 `gh pr view --json number,url,state`로 현재 브랜치에 열린 PR이 이미 있는지 확인한다.
+   - **기존 열린 PR 없음**: 레포의 `.github/pull_request_template.md`(없으면 `references/report-and-pr-template.md`) 포맷으로 `gh pr create --title "..." --body-file - <<'EOF'` 실행 (`Closes #<번호>` + AC/CI 검증 결과 + 수동 확인 항목 포함)
+   - **기존 열린 PR 있음**: `gh pr comment <PR번호> --body-file - <<'EOF'`로 재검증 감사 결과 요약 코멘트 등록
+3. 생성 또는 갱신된 PR URL을 출력한다. 이슈에 Mixpanel 이벤트가 포함돼 있고 Notion 이벤트 카탈로그 DB에 접근 가능하면, 사용자 확인 후 `Event Name` 기준으로 DB 행을 Upsert(`Implemented` / `Verified` + PR 링크 + JSON 예시)하고 종료한다. (Notion 미연결 시 복붙용 표 출력)
