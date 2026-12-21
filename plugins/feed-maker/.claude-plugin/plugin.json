@@ -1,0 +1,9 @@
+{
+  "name": "feed-maker",
+  "version": "0.1.0",
+  "description": "브랜드 설정(.feed-maker/config.yaml)에 맞춰 인스타그램 피드 이미지와 캡션을 만드는 플러그인. 기능 설명·커플 질문·카드뉴스·공지를 지원",
+  "author": {
+    "name": "meonjal"
+  },
+  "license": "MIT"
+}

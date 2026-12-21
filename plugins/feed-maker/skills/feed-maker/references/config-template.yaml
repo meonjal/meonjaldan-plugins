@@ -1,0 +1,27 @@
+# 코스메틱 피드 설정. 경로는 이 폴더 기준이다. TODO를 모두 채워야 렌더링된다.
+name: TODO
+handle: TODO
+about: TODO
+
+colors:
+  background: [TODO, TODO] # 단색이면 같은 색을 두 번 쓴다
+  text: TODO
+  subtext: TODO
+  accent: TODO
+  surface: TODO # 말풍선
+  shadow: TODO # RGB. 예: '0,0,0'
+  photo: [TODO, TODO] # 사람 사진을 가리는 칸의 배경
+fonts:
+  title: TODO # 예: fonts/파일이름.otf
+  body: TODO
+logo: TODO
+images: images # 제품 이미지 (배경이 투명한 PNG)
+screens: screens
+line: none # 장을 넘겨도 이어지는 곡선 색
+calloutRadius: 24
+
+# 아래는 문구와 그림을 만드는 사람과 AI가 읽는 규칙이다.
+mood: []
+voice: []
+products: {} # 파일 이름: 쓰는 곳
+privacy: 화면 속 실제 사람 사진은 넣기 전에 지우고 콘텐츠의 photos로 덮는다.
