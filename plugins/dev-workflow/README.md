@@ -1,10 +1,10 @@
 # dev-workflow
 
-이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 6개로 나눈 플러그인이에요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
+이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 7개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
 
-![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요.](./assets/workflow.svg)
+![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요.](./assets/workflow.svg)
 
-계획, 구현, 검증은 **각각 새 세션에서** 실행해요. 구현한 세션이 자기 코드를 스스로 검증하면 놓치는 게 생기기 때문이에요.
+계획, 구현, 검증은 **각각 새 세션에서** 실행해요. 배포 확인은 머지한 세션에서 바로 이어서 해도 돼요. 구현한 세션이 자기 코드를 스스로 검증하면 놓치는 게 생기기 때문이에요.
 
 ## 시작하기
 
@@ -34,6 +34,9 @@ codex plugin add dev-workflow@meonjaldan
 
 # 새 세션
 /dev-workflow:verify-issue #11                          # READY면 승인 후 PR을 만들어요
+
+# PR을 머지한 뒤 (Claude Code는 gh pr merge 후 자동으로 물어요)
+/dev-workflow:release-after-merge                      # 앱이 바뀌었으면 배포할지 묻고 태그를 달아요
 ```
 
 "이슈 #11 구현해줘"처럼 말로 요청해도 돼요.
@@ -48,6 +51,9 @@ codex plugin add dev-workflow@meonjaldan
 | [`multi-review`](./skills/multi-review/SKILL.md) | 버그·구조·보안과 성능·테스트를 깊게 볼 때 | `P0`~`P2` 결함 목록 | 안 해요 |
 | [`diff-brief`](./skills/diff-brief/SKILL.md) | 무엇이 바뀌었는지 빠르게 훑을 때 | 파일별 한 줄 요약 | 안 해요 |
 | [`verify-issue`](./skills/verify-issue/SKILL.md) | 완료 조건을 확인하고 PR을 올릴 때 | `READY` 또는 `NEEDS_FIX` 보고서, PR | 안 해요 |
+| [`release-after-merge`](./skills/release-after-merge/SKILL.md) | PR을 머지한 뒤 배포할지 정할 때 | 앱 변경 확인, 승인 후 버전 태그와 배포 결과 | 안 해요 (태그만 달아요) |
+
+Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`를 불러 "배포할까요?"를 물어요. 앱 코드가 안 바뀐 머지(CI·문서만)면 배포할 게 없다고만 알려요. Codex에는 훅이 없어서 "배포해줘"라고 말하면 돼요.
 
 `multi-review`에 "크로스 모델로 리뷰해줘"라고 하면 설치된 다른 AI CLI(Claude·Codex·Gemini)의 의견도 함께 모아요.
 
@@ -73,6 +79,7 @@ codex plugin add dev-workflow@meonjaldan
 - 이벤트 카탈로그: docs/analytics/event-catalog.md
 - 질문 채널: Slack #채널이름
 - 질문 중계 API: 주소 `MEONJALDAN_API_URL`, 키 `MEONJALDAN_API_KEY`
+- 배포: iOS `ios-v*` (앱 경로: apps/ios, packages/design-tokens)
 ```
 
 중계 API의 주소와 키는 각자 환경 변수로 설정하고, 파일에는 **변수 이름만** 적어요. 주소에는 `/api/v1`까지 넣어요. 항목별 설명은 [설정 양식](./skills/plan-issue/references/config-template.md)에 있어요.
@@ -106,7 +113,7 @@ Figma 링크에는 `node-id`가 있어야 해요. Figma에서 화면을 선택�
 
 ## 꼭 지키는 규칙
 
-- **먼저 물어봐요.** 이슈 생성, 푸시, PR 생성, 댓글, 메시지 전송은 내용을 보여 주고 승인을 받은 뒤에 해요.
+- **먼저 물어봐요.** 이슈 생성, 푸시, PR 생성, 배포 태그, 댓글, 메시지 전송은 내용을 보여 주고 승인을 받은 뒤에 해요.
 - **`main`에 직접 커밋하지 않아요.** 항상 작업 브랜치에서 구현하고 git hook을 건너뛰지 않아요.
 - **끝없이 고치지 않아요.** 같은 검사가 3번 실패하면 멈추고 원인을 알려요. 화면 비교 후 수정은 2번까지만 해요.
 - **추측으로 통과시키지 않아요.** 검증 결과에는 파일 위치나 실행 결과를 근거로 붙여요.
