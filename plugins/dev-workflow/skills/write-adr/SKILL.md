@@ -6,6 +6,7 @@ description: >
   기술 결정을 기록하거나("ADR 써줘", "이 결정 기록해줘", "왜 이렇게 했는지 문서로 남겨줘", "write-adr")
   기존 ADR을 대체·폐기할 때("ADR 0003 대체하는 결정 써줘") 반드시 사용한다.
   단, 기능 스펙·이슈 작성(plan-issue 사용), 일반 문서·README 작성, 회의록 정리에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # write-adr

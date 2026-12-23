@@ -7,6 +7,7 @@ description: >
   피그마 시안대로 정밀하게 UI를 맞추거나("피그마대로 정확히 맞춰줘", "화면 불일치 잡아줘", "figma-ui-sync") 디자인 디테일 폴리싱이 필요할 때 반드시 사용한다.
   단, 코드 수정 없는 화면 비교(visual-qa 사용), 토큰 대조표만 만드는 일(token-map 사용), 백엔드 전용 작업, 기획서 분석·이슈 생성(plan-issue 사용), 코드 수정 없는 코드 품질 리뷰(multi-review 사용),
   이슈 AC 전수 감사·PR 생성(verify-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # figma-ui-sync

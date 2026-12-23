@@ -1,8 +1,8 @@
 # dev-workflow
 
-이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 19개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. `go` 하나만 부르면 지금 상태를 보고 맞는 스킬로 보내 줘요. 그 아래에 흐름을 이끄는 스킬 7개와, 하나씩 따로 떼어 쓸 수 있는 작은 스킬 11개가 있어요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
+이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 19개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. `hori` 하나만 부르면 지금 상태를 보고 맞는 스킬로 보내 줘요. 그 아래에 흐름을 이끄는 스킬 7개와, 하나씩 따로 떼어 쓸 수 있는 작은 스킬 11개가 있어요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
 
-![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요. 맨 위의 go가 지금 상태를 보고 맞는 단계로 보내요. 각 단계 아래에는 불러 쓰는 작은 스킬이 적혀 있어요.](./assets/workflow.svg)
+![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요. 맨 위의 hori가 지금 상태를 보고 맞는 단계로 보내요. 각 단계 아래에는 불러 쓰는 작은 스킬이 적혀 있어요.](./assets/workflow.svg)
 
 계획, 구현, 검증은 **각각 새 세션에서** 실행해요. 배포 확인은 머지한 세션에서 바로 이어서 해도 돼요. 구현한 세션이 자기 코드를 스스로 검증하면 놓치는 게 생기기 때문이에요.
 
@@ -24,36 +24,23 @@ codex plugin marketplace add meonjal/meonjaldan-plugins
 codex plugin add dev-workflow@meonjaldan
 ```
 
-`go`만 부르면 돼요. 요청과 이슈·브랜치·PR 상태를 보고 지금 필요한 스킬을 골라 진행해요. Codex에서는 `/dev-workflow:` 대신 `$`를 붙여요. 예: `$go #11`
+`hori`만 부르면 돼요. 요청과 이슈·브랜치·PR 상태를 보고 지금 필요한 스킬을 골라 진행해요. Codex에서는 `/dev-workflow:` 대신 `$`를 붙여요. 예: `$hori #11`
 
 ```text
-/dev-workflow:go <기획서 링크> <디자인 링크>   # 계획: 이슈 #11이 만들어져요
-/dev-workflow:go 로그인 버튼이 두 번 눌려요     # 작은 수정: 가벼운 이슈를 만들어요
+/dev-workflow:hori <기획서 링크> <디자인 링크>   # 계획: 이슈 #11이 만들어져요
+/dev-workflow:hori 로그인 버튼이 두 번 눌려요     # 작은 수정: 가벼운 이슈를 만들어요
 
 # 새 세션
-/dev-workflow:go #11                           # 스펙이 확정됐으면 구현해요
+/dev-workflow:hori #11                           # 스펙이 확정됐으면 구현해요
 
 # 새 세션
-/dev-workflow:go #11                           # 구현이 끝났으면 검증하고, READY면 PR을 올려요
-                                               # NEEDS_FIX면 다음 go #11이 반려된 곳을 고쳐요
+/dev-workflow:hori #11                           # 구현이 끝났으면 검증하고, READY면 PR을 올려요
+                                               # NEEDS_FIX면 다음 hori #11이 반려된 곳을 고쳐요
 ```
 
-스킬을 직접 불러도 돼요. 이슈 하나를 처음부터 끝까지 진행하면 이런 순서예요.
+직접 부르는 스킬은 `hori` 하나예요. 나머지 스킬은 `/` 목록에 나오지 않고 `hori`가 골라서 불러요. "이슈 #11 구현해줘", "커밋 나눠줘"처럼 말로 요청해도 맞는 스킬로 가요.
 
-```text
-/dev-workflow:plan-issue <기획서 링크> <디자인 링크>   # 이슈 #11이 만들어져요
-
-# 새 세션
-/dev-workflow:implement-issue #11
-
-# 새 세션
-/dev-workflow:verify-issue #11                          # READY면 승인 후 PR을 만들어요
-
-# PR을 머지한 뒤 (Claude Code는 gh pr merge 후 자동으로 물어요)
-/dev-workflow:release-after-merge                      # 앱이 바뀌었으면 배포할지 묻고 태그를 달아요
-```
-
-"이슈 #11 구현해줘"처럼 말로 요청해도 돼요.
+PR을 머지하면 Claude Code는 훅이 배포할지 물어요. Codex에서는 `$hori 배포해줘`라고 하면 돼요.
 
 ## 스킬
 
@@ -61,9 +48,9 @@ codex plugin add dev-workflow@meonjaldan
 
 | 스킬 | 이럴 때 써요 | 결과 | 코드 수정 |
 | --- | --- | --- | --- |
-| [`go`](./skills/go/SKILL.md) | 어떤 스킬을 쓸지 모르거나 다음 단계를 이어 갈 때 | 고른 스킬과 이유 한 줄, 그 스킬 실행 | 안 해요 (고르기만 해요) |
+| [`hori`](./skills/hori/SKILL.md) | 어떤 스킬을 쓸지 모르거나 다음 단계를 이어 갈 때 | 고른 스킬과 이유 한 줄, 그 스킬 실행 | 안 해요 (고르기만 해요) |
 
-`go`는 한 번에 스킬 하나만 고르고, 고른 스킬의 승인 절차는 그대로 거쳐요. `go`를 지워도 다른 스킬은 그대로 동작해요.
+`hori`는 한 번에 스킬 하나만 고르고, 고른 스킬의 승인 절차는 그대로 거쳐요. 아래 스킬들은 `user-invocable: false`라서 `/` 목록에는 `hori`만 보여요. `hori`를 빼고 쓰려면 직접 부를 스킬에서 그 줄을 지워요.
 
 ### 흐름 스킬
 
@@ -142,7 +129,7 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | `Out of Scope` | 계획 | 구현, 검증 |
 | `status:needs-spec`, `status:spec-approved` | 계획 | 구현, 검증 |
 | `READY`, `NEEDS_FIX` | 검증 | 구현 |
-| 이슈 댓글 `## 검증 결과: NEEDS_FIX (N번째)`와 고칠 파일 위치 표 | 검증 | 구현, `go` |
+| 이슈 댓글 `## 검증 결과: NEEDS_FIX (N번째)`와 고칠 파일 위치 표 | 검증 | 구현, `hori` |
 | `### 예시 표`, `### 시나리오` ([형식](./skills/spec-examples/references/format.md)) | `spec-examples` | `examples-to-tests`, `test-guard` |
 | `### 분석 이벤트` 표 | `event-spec` | 구현, 검증 |
 | `확인 스레드` 줄 (채널과 `ts`) | `ask-team` | `ask-team` (답글 읽기) |
@@ -150,7 +137,7 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | 검사 결과표 | `quality-gates` | 검증 보고서, `open-pr` |
 | 토큰 대조표 (`실측` 칸은 `visual-qa`가 채워요) | `token-map` | `visual-qa` |
 
-- **하나만 가져가기**: `skills/<스킬>/` 폴더를 통째로 복사해요.
+- **하나만 가져가기**: `skills/<스킬>/` 폴더를 통째로 복사해요. 직접 부르려면 `SKILL.md` 맨 위의 `user-invocable: false` 줄을 지워요.
 - **빼기**: 폴더를 지우고 `node scripts/check.mjs`를 실행해요. 지운 스킬을 아직 언급하는 곳을 알려 줘요. "그 스킬이 없으면"이 적힌 줄은 그대로 둬도 통과해요.
 - **넣기**: `skills/<스킬>/SKILL.md`를 만들고 이 문서의 [스킬](#스킬) 표에 소개를 추가해요. 다른 스킬에서 부를 때는 "`<스킬>`의 방식으로 … (그 스킬이 없으면: …)"처럼 없을 때 할 일도 함께 적어요.
 

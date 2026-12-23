@@ -6,6 +6,7 @@ description: >
   코드와 테스트가 함께 바뀐 변경을 믿어도 되는지 확인하거나("테스트 약화된 거 없나 봐줘", "기대값 바꾼 거 찾아줘",
   "테스트 무결성 봐줘", "예시랑 테스트 대조해줘", "test-guard", "test-guard #11") 머지 전에 테스트 변경만 따로 볼 때 반드시 사용한다.
   단, 예시 작성(spec-examples 사용), 테스트 코드 작성(examples-to-tests 사용), 버그·구조·보안까지 보는 전체 리뷰(multi-review 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # test-guard

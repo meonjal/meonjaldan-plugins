@@ -7,6 +7,7 @@ description: >
   확정된 이슈를 처음 구현하거나("이슈 #11 구현해줘", "implement issue #11", "스펙대로 개발해줘"),
   verify-issue에서 NEEDS_FIX 반려된 결함을 기존 작업 브랜치에서 수정할 때 반드시 사용한다.
   단, 기획서 분석·이슈 생성(plan-issue 사용), 이슈 AC 대조·PR 생성(verify-issue 사용), 코드 수정 없는 심층 멀티 리뷰(multi-review 사용), 단순 질문에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # implement-issue

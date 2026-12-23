@@ -6,6 +6,7 @@ description: >
   예시를 테스트로 만들거나("예시 표를 테스트로 옮겨줘", "시나리오 테스트 만들어줘", "표 기반 테스트로 바꿔줘",
   "examples-to-tests #11") 구현 전에 실패하는 테스트부터 준비할 때 반드시 사용한다.
   단, 예시 자체를 쓰는 일(spec-examples 사용), 변경된 테스트 감사(test-guard 사용), 프로덕션 코드 구현(implement-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # examples-to-tests

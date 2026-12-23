@@ -5,6 +5,7 @@ description: >
   커밋마다 git hook을 통과시키며, 나누는 계획을 먼저 보여 주고 승인받은 뒤 커밋한다.
   변경을 커밋으로 정리할 때("커밋해줘", "커밋 나눠줘", "3개로 나눠서 커밋해줘", "scope별로 커밋", "scoped-commit") 반드시 사용한다.
   단, 푸시와 PR 생성(open-pr 사용), 이미 푸시된 커밋 히스토리 정리(rebase·squash), 코드 구현(implement-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # scoped-commit

@@ -7,6 +7,7 @@ description: >
   "diff-brief", "뭐가 바뀌었는지 알려줘") 머지 전 셀프 체크·리뷰어용 변경 요약이 필요할 때 반드시 사용한다.
   단, 버그·보안·아키텍처 심층 감사(multi-review 사용), 이슈 AC 전수 검증·PR 생성(verify-issue 사용),
   실제 코드 수정·구현(implement-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # diff-brief

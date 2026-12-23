@@ -6,6 +6,7 @@ description: >
   실제 화면이 시안과 같은지 확인할 때("시뮬레이터랑 피그마 비교해줘", "화면이 시안이랑 다른 데 찾아줘", "스크린샷 비교해줘",
   "visual-qa") 반드시 사용한다.
   단, 시안 값과 코드 토큰 대조(token-map 사용), 시안대로 화면을 처음부터 구현하는 일(figma-ui-sync 사용), 코드 품질 리뷰(multi-review 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # visual-qa

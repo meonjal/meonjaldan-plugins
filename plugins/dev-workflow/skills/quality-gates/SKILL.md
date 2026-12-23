@@ -6,6 +6,7 @@ description: >
   CI와 같은 검사를 로컬에서 돌리거나("검사 다 돌려줘", "CI 통과하는지 봐줘", "lint 테스트 빌드 돌려줘", "quality-gates")
   실패한 검사를 고칠 때("검사 깨진 거 고쳐줘", "CI 실패 원인 찾아줘") 반드시 사용한다.
   단, 기능 구현(implement-issue 사용), 완료 조건 대조(verify-issue 사용), 코드 품질 리뷰(multi-review 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # quality-gates

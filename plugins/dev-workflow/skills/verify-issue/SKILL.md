@@ -6,6 +6,7 @@ description: >
   구현 완료 후 검증하거나("이슈 #11 검증해줘", "verify issue #11", "AC 체크하고 PR 올려줘", "머지 전 최종 감사", "PR 재검증해줘")
   이슈 완료 조건 기준의 독립 리뷰 리포트가 필요할 때 반드시 사용한다.
   단, 실제 코드 수정·버그 패치(implement-issue 사용), 이슈 AC 없는 심층 멀티 코드 리뷰(multi-review 사용), 신규 기획·이슈 생성(plan-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # verify-issue

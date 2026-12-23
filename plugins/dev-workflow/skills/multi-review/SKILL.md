@@ -8,6 +8,7 @@ description: >
   "cross-model review", "크로스 모델 리뷰해줘", "버그·보안·아키텍처 빡세게 봐줘") 심층 코드 품질 리뷰가 필요할 때 반드시 사용한다.
   단, 실제 코드 수정·구현(implement-issue 사용), 이슈 AC-1~N 전수 대조·CI 실행·PR 생성(verify-issue 사용),
   기획·이슈 생성(plan-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # multi-review

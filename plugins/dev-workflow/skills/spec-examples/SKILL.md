@@ -6,6 +6,7 @@ description: >
   완료 조건을 예시로 구체화하거나("예시 표 만들어줘", "AC를 예시로 풀어줘", "테스트 케이스 표로 정리해줘",
   "시나리오로 써줘", "spec-examples #11") 테스트를 쓰기 전에 기대 결과부터 확정하고 싶을 때 반드시 사용한다.
   단, 테스트 코드 작성(examples-to-tests 사용), 변경된 테스트 감사(test-guard 사용), 이슈 전체 플래닝(plan-issue 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # spec-examples

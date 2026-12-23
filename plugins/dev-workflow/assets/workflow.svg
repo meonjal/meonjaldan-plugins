@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 952" width="1000" height="952" role="img" aria-labelledby="t d" font-family="'Toss Product Sans','IBM Plex Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
   <title id="t">dev-workflow 전체 흐름</title>
-  <desc id="d">plan-issue로 이슈를 확정하고, 새 세션에서 implement-issue로 구현하고, 다시 새 세션에서 verify-issue로 검증해요. READY면 승인 후 PR을 만들고, NEEDS_FIX면 implement-issue로 돌아가요. 구현 중에는 figma-ui-sync, multi-review, diff-brief를 필요할 때 써요. PR을 머지하면 release-after-merge가 앱 변경을 확인하고 배포할지 물어요. 맨 위의 go는 요청과 이슈·브랜치·PR 상태를 보고 맞는 단계로 보내요. 각 단계는 작은 스킬을 불러 써요. plan-issue는 ask-team, event-spec, write-adr, spec-examples를, implement-issue는 examples-to-tests, quality-gates, scoped-commit을, verify-issue는 quality-gates, visual-qa, test-guard, event-spec, open-pr을, figma-ui-sync는 token-map, visual-qa, quality-gates를를 불러요.</desc>
+  <desc id="d">plan-issue로 이슈를 확정하고, 새 세션에서 implement-issue로 구현하고, 다시 새 세션에서 verify-issue로 검증해요. READY면 승인 후 PR을 만들고, NEEDS_FIX면 implement-issue로 돌아가요. 구현 중에는 figma-ui-sync, multi-review, diff-brief를 필요할 때 써요. PR을 머지하면 release-after-merge가 앱 변경을 확인하고 배포할지 물어요. 맨 위의 hori는 요청과 이슈·브랜치·PR 상태를 보고 맞는 단계로 보내요. 각 단계는 작은 스킬을 불러 써요. plan-issue는 ask-team, event-spec, write-adr, spec-examples를, implement-issue는 examples-to-tests, quality-gates, scoped-commit을, verify-issue는 quality-gates, visual-qa, test-guard, event-spec, open-pr을, figma-ui-sync는 token-map, visual-qa, quality-gates를를 불러요.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#6b7684" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#e42939" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -18,8 +18,8 @@
   <rect width="1000" height="952" rx="16" fill="#fff"/>
 
   <rect x="32" y="24" width="936" height="56" rx="16" fill="#e8f3ff"/>
-  <text class="n" x="52" y="60" style="fill:#1b64da">go</text>
-  <text class="b" x="96" y="59">하나만 부르면 요청과 이슈·브랜치·PR 상태를 보고 맞는 단계로 보내요</text>
+  <text class="n" x="52" y="60" style="fill:#1b64da">hori</text>
+  <text class="b" x="116" y="59">하나만 부르면 요청과 이슈·브랜치·PR 상태를 보고 맞는 단계로 보내요</text>
 
   <g transform="translate(0 72)">
 

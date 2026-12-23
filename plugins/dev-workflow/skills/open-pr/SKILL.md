@@ -5,6 +5,7 @@ description: >
   이미 열린 PR이 있으면 새로 만들지 않고 변경 요약을 댓글로 남긴다. 제목과 본문을 먼저 보여 주고 승인받은 뒤 실행한다.
   PR을 올리거나 갱신할 때("PR 올려줘", "PR 만들어줘", "푸시하고 PR", "PR 본문 써줘", "open-pr", "open-pr #11") 반드시 사용한다.
   단, 완료 조건 감사까지 하는 검증(verify-issue 사용), 커밋 나누기(scoped-commit 사용), PR 리뷰(multi-review 사용), 머지·배포(release-after-merge 사용)에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # open-pr

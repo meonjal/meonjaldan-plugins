@@ -6,6 +6,7 @@ description: >
   PR을 머지한 직후("머지해줘" 처리 후, "머지했어", "PR 머지됨")나 배포를 요청할 때("배포해줘", "TestFlight 올려줘",
   "새 빌드 올려줘", "릴리스 태그 달아줘", "release-after-merge") 반드시 사용한다.
   단, 이슈 구현(implement-issue 사용), PR 생성·검증(verify-issue 사용), 태그 배포 워크플로 자체를 만드는 일에는 사용하지 않는다.
+user-invocable: false
 ---
 
 # release-after-merge
