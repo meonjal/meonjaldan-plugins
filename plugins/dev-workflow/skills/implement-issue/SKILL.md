@@ -1,12 +1,8 @@
 ---
 name: implement-issue
 description: >
-  스펙이 확정된 GitHub 이슈(#번호 또는 URL)를 받아 최신 기본 브랜치에서 새 작업 브랜치를 만들고,
-  레포 컨벤션·ADR·생성물 규칙을 준수해 단계별로 구현한 뒤 로컬 품질 게이트(lint·typecheck·test·생성물 일치)를
-  자가 수정 루프로 통과시키고 scope별 커밋을 준비한다.
-  확정된 이슈를 처음 구현하거나("이슈 #11 구현해줘", "implement issue #11", "스펙대로 개발해줘"),
-  verify-issue에서 NEEDS_FIX 반려된 결함을 기존 작업 브랜치에서 수정할 때 반드시 사용한다.
-  단, 기획서 분석·이슈 생성(plan-issue 사용), 이슈 AC 대조·PR 생성(verify-issue 사용), 코드 수정 없는 심층 멀티 리뷰(multi-review 사용), 단순 질문에는 사용하지 않는다.
+  스펙이 확정된 이슈를 새 작업 브랜치에서 구현하고 로컬 검사를 통과시킨다. 검증에서 반려된 곳을 고칠 때도 쓴다.
+  `hori`가 고르거나 다른 dev-workflow 스킬이 부를 때만 쓴다. 사용자 요청에는 이 스킬을 바로 쓰지 않고 `hori`를 먼저 쓴다.
 user-invocable: false
 ---
 

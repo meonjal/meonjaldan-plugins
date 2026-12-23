@@ -1,11 +1,8 @@
 ---
 name: verify-issue
 description: >
-  구현이 끝난 브랜치나 기존 PR을 독립된 검증자(Evaluator) 관점에서 GitHub 이슈(#번호 또는 URL)의
-  완료 조건(AC-1~N)·Out of Scope·레포 CI 게이트와 1:1 대조 감사하고, 통과(READY) 시 신규 PR을 생성하거나 기존 PR에 검증 결과를 반영한다.
-  구현 완료 후 검증하거나("이슈 #11 검증해줘", "verify issue #11", "AC 체크하고 PR 올려줘", "머지 전 최종 감사", "PR 재검증해줘")
-  이슈 완료 조건 기준의 독립 리뷰 리포트가 필요할 때 반드시 사용한다.
-  단, 실제 코드 수정·버그 패치(implement-issue 사용), 이슈 AC 없는 심층 멀티 코드 리뷰(multi-review 사용), 신규 기획·이슈 생성(plan-issue 사용)에는 사용하지 않는다.
+  구현된 브랜치를 이슈의 완료 조건·Out of Scope·CI 게이트와 하나씩 대조해 READY 또는 NEEDS_FIX를 판정하고, READY면 PR을 올린다. 코드는 고치지 않는다.
+  `hori`가 고르거나 다른 dev-workflow 스킬이 부를 때만 쓴다. 사용자 요청에는 이 스킬을 바로 쓰지 않고 `hori`를 먼저 쓴다.
 user-invocable: false
 ---
 

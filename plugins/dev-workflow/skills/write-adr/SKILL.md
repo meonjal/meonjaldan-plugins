@@ -1,11 +1,8 @@
 ---
 name: write-adr
 description: >
-  되돌리기 어려운 기술 결정을 ADR(Architecture Decision Record) 문서로 남긴다. ADR이 필요한 결정인지 먼저 판단하고,
-  레포의 기존 ADR 형식과 번호를 따라 배경·결정·대안·제약·영향을 쓰고 인덱스 문서를 갱신한다.
-  기술 결정을 기록하거나("ADR 써줘", "이 결정 기록해줘", "왜 이렇게 했는지 문서로 남겨줘", "write-adr")
-  기존 ADR을 대체·폐기할 때("ADR 0003 대체하는 결정 써줘") 반드시 사용한다.
-  단, 기능 스펙·이슈 작성(plan-issue 사용), 일반 문서·README 작성, 회의록 정리에는 사용하지 않는다.
+  되돌리기 어려운 기술 결정을 레포 형식에 맞춰 ADR 문서로 남긴다.
+  `hori`가 고르거나 다른 dev-workflow 스킬이 부를 때만 쓴다. 사용자 요청에는 이 스킬을 바로 쓰지 않고 `hori`를 먼저 쓴다.
 user-invocable: false
 ---
 

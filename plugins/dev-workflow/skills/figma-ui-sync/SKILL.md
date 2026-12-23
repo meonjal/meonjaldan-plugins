@@ -1,12 +1,8 @@
 ---
 name: figma-ui-sync
 description: >
-  Figma 화면 링크(node-id 포함)를 3~5개 시각 섹션으로 분해해 정확한 패딩·폰트·좌표·토큰을 추출하고,
-  컴포넌트 폭발을 막는 3단계 승격 규칙(기존 재사용 / Figma 마스터 INSTANCE / Feature 내부 private)으로 UI를 구현한 뒤,
-  Figma 스크린샷과 실제 앱·웹 스크린샷을 Vision으로 대조해 불일치를 최대 2회 자동 수정(Visual QA)한다.
-  피그마 시안대로 정밀하게 UI를 맞추거나("피그마대로 정확히 맞춰줘", "화면 불일치 잡아줘", "figma-ui-sync") 디자인 디테일 폴리싱이 필요할 때 반드시 사용한다.
-  단, 코드 수정 없는 화면 비교(visual-qa 사용), 토큰 대조표만 만드는 일(token-map 사용), 백엔드 전용 작업, 기획서 분석·이슈 생성(plan-issue 사용), 코드 수정 없는 코드 품질 리뷰(multi-review 사용),
-  이슈 AC 전수 감사·PR 생성(verify-issue 사용)에는 사용하지 않는다.
+  Figma 화면을 섹션별로 읽어 토큰과 수치대로 UI를 구현하고, 실제 화면과 비교해 불일치를 2번까지 고친다.
+  `hori`가 고르거나 다른 dev-workflow 스킬이 부를 때만 쓴다. 사용자 요청에는 이 스킬을 바로 쓰지 않고 `hori`를 먼저 쓴다.
 user-invocable: false
 ---
 

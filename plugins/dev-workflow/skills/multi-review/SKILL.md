@@ -1,13 +1,8 @@
 ---
 name: multi-review
 description: >
-  PR, 브랜치, 또는 로컬 diff를 Correctness·Architecture·Security/Perf·Test 4개 전문 관점의
-  병렬 리뷰어와 Synthesizer(거짓 양성 필터링)로 심층 리뷰하고, 요청 시 타사 CLI(Claude·Codex·Gemini)로
-  크로스 모델 교차 리뷰까지 수행한다.
-  코드 퀄리티를 여러 눈으로 깊게 점검하거나("멀티 리뷰해줘", "PR #13 리뷰해줘", "multi-review", "deep code review",
-  "cross-model review", "크로스 모델 리뷰해줘", "버그·보안·아키텍처 빡세게 봐줘") 심층 코드 품질 리뷰가 필요할 때 반드시 사용한다.
-  단, 실제 코드 수정·구현(implement-issue 사용), 이슈 AC-1~N 전수 대조·CI 실행·PR 생성(verify-issue 사용),
-  기획·이슈 생성(plan-issue 사용)에는 사용하지 않는다.
+  diff나 PR을 버그·구조·보안과 성능·테스트 네 관점으로 나눠 리뷰하고 오탐을 걸러 P0~P2 결함만 남긴다. 요청하면 다른 AI CLI로 교차 리뷰한다. 코드는 고치지 않는다.
+  `hori`가 고르거나 다른 dev-workflow 스킬이 부를 때만 쓴다. 사용자 요청에는 이 스킬을 바로 쓰지 않고 `hori`를 먼저 쓴다.
 user-invocable: false
 ---
 

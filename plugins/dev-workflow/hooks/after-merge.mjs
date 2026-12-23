@@ -37,7 +37,7 @@ process.stdout.write(
     hookSpecificOutput: {
       hookEventName: 'PostToolUse',
       additionalContext:
-        'PR을 머지했습니다. release-after-merge 스킬로 이 레포에 태그 배포 워크플로가 있는지, 앱 변경이 있는지 확인하고 배포할지 사용자에게 물어보세요. 승인 없이 태그를 푸시하지 마세요.',
+        'PR을 머지했습니다. dev-workflow의 hori 스킬을 거쳐 release-after-merge로 이 레포에 태그 배포 워크플로가 있는지, 앱 변경이 있는지 확인하고 배포할지 사용자에게 물어보세요. 승인 없이 태그를 푸시하지 마세요.',
     },
   }),
 );
