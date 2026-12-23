@@ -2,7 +2,7 @@
 
 이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 18개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. 흐름을 이끄는 스킬 7개와, 하나씩 따로 떼어 쓸 수 있는 작은 스킬 11개로 되어 있어요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
 
-![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요.](./assets/workflow.svg)
+![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요. 각 단계 아래에는 불러 쓰는 작은 스킬이 적혀 있어요.](./assets/workflow.svg)
 
 계획, 구현, 검증은 **각각 새 세션에서** 실행해요. 배포 확인은 머지한 세션에서 바로 이어서 해도 돼요. 구현한 세션이 자기 코드를 스스로 검증하면 놓치는 게 생기기 때문이에요.
 
