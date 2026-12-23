@@ -1,6 +1,6 @@
 # dev-workflow
 
-이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 7개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
+이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 10개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
 
 ![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요.](./assets/workflow.svg)
 
@@ -51,7 +51,12 @@ codex plugin add dev-workflow@meonjaldan
 | [`multi-review`](./skills/multi-review/SKILL.md) | 버그·구조·보안과 성능·테스트를 깊게 볼 때 | `P0`~`P2` 결함 목록 | 안 해요 |
 | [`diff-brief`](./skills/diff-brief/SKILL.md) | 무엇이 바뀌었는지 빠르게 훑을 때 | 파일별 한 줄 요약 | 안 해요 |
 | [`verify-issue`](./skills/verify-issue/SKILL.md) | 완료 조건을 확인하고 PR을 올릴 때 | `READY` 또는 `NEEDS_FIX` 보고서, PR | 안 해요 |
+| [`spec-examples`](./skills/spec-examples/SKILL.md) | 완료 조건을 사람이 검토할 예시로 풀어 쓸 때 | 이슈의 예시 표(입력 → 기대 결과)와 시나리오 | 안 해요 |
+| [`examples-to-tests`](./skills/examples-to-tests/SKILL.md) | 예시를 테스트로 옮길 때 | 표 기반 테스트, 시나리오 테스트 | 테스트만 써요 |
+| [`test-guard`](./skills/test-guard/SKILL.md) | 테스트가 몰래 약해졌는지 볼 때 | 기대값 변경·삭제·skip 목록과 예시 대조 | 안 해요 |
 | [`release-after-merge`](./skills/release-after-merge/SKILL.md) | PR을 머지한 뒤 배포할지 정할 때 | 앱 변경 확인, 승인 후 버전 태그와 배포 결과 | 안 해요 (태그만 달아요) |
+
+`spec-examples`, `examples-to-tests`, `test-guard`는 예시를 쓰고, 테스트로 옮기고, 지키는 세 단계예요. 서로 이슈의 `### 예시 표`와 `### 시나리오`로만 이어져서 하나씩 따로 써도 되고, 계획·구현·검증 스킬 없이도 동작해요. 반대로 이 셋을 지워도 계획·구현·검증은 그대로 돌아가요.
 
 Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`를 불러 "배포할까요?"를 물어요. 앱 코드가 안 바뀐 머지(CI·문서만)면 배포할 게 없다고만 알려요. Codex에는 훅이 없어서 "배포해줘"라고 말하면 돼요.
 
@@ -94,6 +99,7 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | `Out of Scope` | 계획 | 구현, 검증 |
 | `status:needs-spec`, `status:spec-approved` | 계획 | 구현, 검증 |
 | `READY`, `NEEDS_FIX`와 고칠 파일 위치 | 검증 | 구현 |
+| `### 예시 표`, `### 시나리오` ([형식](./skills/spec-examples/references/format.md)) | `spec-examples` | `examples-to-tests`, `test-guard` |
 
 - **하나만 가져가기**: `skills/<스킬>/` 폴더를 통째로 복사해요.
 - **빼기**: 폴더를 지우고 `node scripts/check.mjs`를 실행해요. 지운 스킬을 아직 언급하는 곳을 알려 줘요.
@@ -116,4 +122,5 @@ Figma 링크에는 `node-id`가 있어야 해요. Figma에서 화면을 선택�
 - **먼저 물어봐요.** 이슈 생성, 푸시, PR 생성, 배포 태그, 댓글, 메시지 전송은 내용을 보여 주고 승인을 받은 뒤에 해요.
 - **`main`에 직접 커밋하지 않아요.** 항상 작업 브랜치에서 구현하고 git hook을 건너뛰지 않아요.
 - **끝없이 고치지 않아요.** 같은 검사가 3번 실패하면 멈추고 원인을 알려요. 화면 비교 후 수정은 2번까지만 해요.
+- **테스트 기대값은 몰래 바꾸지 않아요.** 구현 중 기존 테스트의 기대값을 바꾸거나 skip해야 하면 멈추고 승인받아요.
 - **추측으로 통과시키지 않아요.** 검증 결과에는 파일 위치나 실행 결과를 근거로 붙여요.

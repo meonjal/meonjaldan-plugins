@@ -18,6 +18,7 @@ description: >
 3. **Figma 링크에 `node-id`가 없으면 전체 파일을 읽지 않는다.** (이유: 무관한 페이지로 컨텍스트가 폭발·오염되는 것을 막기 위함.) `node-id`가 있더라도 최상위 Page나 대형 Section이면 먼저 구조 메타데이터만 조회해 대상 Frame을 좁힌다.
 4. **기획 문서의 하위 페이지 탐색은 기획서 본문에서 직접 참조된 핵심 페이지로 제한**하고, 문서가 과도하게 크면 요약 범위를 먼저 확인한다.
 5. **완료 조건(AC)은 테스트·실동작으로 Pass/Fail 판정 가능한 문장으로만 쓴다.** ("자연스럽게 동작한다" 같은 추상 표현 금지)
+   - 입력이나 상태에 따라 결과가 갈리는 AC가 있으면, 이슈를 만든 뒤 `spec-examples #<번호>`로 예시 표·시나리오를 붙이라고 안내한다. (그 스킬이 없으면 AC 문장만으로 진행한다)
 6. **사용자 확인 없이 외부 상태 변경(GitHub Issue 생성·수정, ADR 파일 생성, 질문 채널 메시지 전송)을 실행하지 않는다.** 모드 1·2 모두 채팅에 초안·대상 채널·변경 요약을 먼저 제시하고 승인을 받은 뒤 실행한다.
 7. **템플릿 참조 경로**: 본 문서의 `references/issue-template.md`, `references/adr-template.md`, `references/analytics-guide.md`, `references/question-channel.md`, `references/config-template.md`는 현재 작업 레포가 아니라 **이 스킬이 설치된 디렉토리(`SKILL.md`와 같은 위치)** 기준이다. Step 3(분석 이벤트 설계), Step 5(초안 작성), Step 6(ADR 생성·질문 전송) 시점에 각각 읽어 사용한다.
 

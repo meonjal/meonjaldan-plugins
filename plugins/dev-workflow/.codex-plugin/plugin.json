@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "이슈 플래닝(기획서·디자인·ADR·분석 이벤트) → 구현 → Figma UI 싱크(Visual QA) → 멀티 에이전트 리뷰 → 변경 파일 1줄 브리핑 → 독립 검증·PR 생성 → 머지 후 배포 확인까지 이어지는 AI-native 개발 워크플로우",
   "author": {
     "name": "meonjal"
