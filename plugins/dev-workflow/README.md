@@ -68,7 +68,7 @@ codex plugin add dev-workflow@meonjaldan
 | [`write-adr`](./skills/write-adr/SKILL.md) | 되돌리기 어려운 기술 결정을 기록할 때 | ADR 문서와 인덱스 | 문서만 써요 | `plan-issue` |
 | [`spec-examples`](./skills/spec-examples/SKILL.md) | 완료 조건을 사람이 검토할 예시로 풀어 쓸 때 | 이슈의 예시 표(입력 → 기대 결과)와 시나리오 | 안 해요 | `plan-issue` |
 | [`examples-to-tests`](./skills/examples-to-tests/SKILL.md) | 예시를 테스트로 옮길 때 | 표 기반 테스트, 시나리오 테스트 | 테스트만 써요 | `implement-issue` |
-| [`test-guard`](./skills/test-guard/SKILL.md) | 테스트가 몰래 약해졌는지 볼 때 | 기대값 변경·삭제·skip 목록과 예시 대조 | 안 해요 | `verify-issue`, `multi-review` |
+| [`test-guard`](./skills/test-guard/SKILL.md) | 테스트가 몰래 약해졌는지 볼 때 | 기대값 변경·삭제·skip 목록과 예시 대조 | 안 해요 | `verify-issue` |
 | [`quality-gates`](./skills/quality-gates/SKILL.md) | CI와 같은 검사를 로컬에서 돌릴 때 | 검사 결과표 (고치기 모드는 3번까지 수정) | 모드에 따라요 | `implement-issue`, `verify-issue`, `figma-ui-sync` |
 | [`scoped-commit`](./skills/scoped-commit/SKILL.md) | 변경을 영역별 커밋으로 나눌 때 | Conventional Commits 커밋 | 안 해요 (커밋만 해요) | `implement-issue` |
 | [`open-pr`](./skills/open-pr/SKILL.md) | 브랜치를 푸시하고 PR을 올리거나 갱신할 때 | PR 또는 변경 요약 댓글 | 안 해요 | `verify-issue` |
@@ -123,12 +123,12 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | `### 예시 표`, `### 시나리오` ([형식](./skills/spec-examples/references/format.md)) | `spec-examples` | `examples-to-tests`, `test-guard` |
 | `### 분석 이벤트` 표 | `event-spec` | 구현, 검증 |
 | `확인 스레드` 줄 (채널과 `ts`) | `ask-team` | `ask-team` (답글 읽기) |
-| `관련 ADR` 줄 | `write-adr` | 구현, 검증 |
+| `관련 ADR` 줄 | 계획, `write-adr` | 구현 |
 | 검사 결과표 | `quality-gates` | 검증 보고서, `open-pr` |
-| 토큰 대조표 (`실측` 칸은 `visual-qa`가 채워요) | `token-map` | `visual-qa`, 검증 |
+| 토큰 대조표 (`실측` 칸은 `visual-qa`가 채워요) | `token-map` | `visual-qa` |
 
 - **하나만 가져가기**: `skills/<스킬>/` 폴더를 통째로 복사해요.
-- **빼기**: 폴더를 지우고 `node scripts/check.mjs`를 실행해요. 지운 스킬을 아직 언급하는 곳을 알려 줘요.
+- **빼기**: 폴더를 지우고 `node scripts/check.mjs`를 실행해요. 지운 스킬을 아직 언급하는 곳을 알려 줘요. "그 스킬이 없으면"이 적힌 줄은 그대로 둬도 통과해요.
 - **넣기**: `skills/<스킬>/SKILL.md`를 만들고 이 문서의 [스킬](#스킬) 표에 소개를 추가해요. 다른 스킬에서 부를 때는 "`<스킬>`의 방식으로 … (그 스킬이 없으면: …)"처럼 없을 때 할 일도 함께 적어요.
 
 ## 준비물

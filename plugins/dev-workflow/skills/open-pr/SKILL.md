@@ -30,6 +30,7 @@ description: >
 - `git fetch origin` 뒤 `git log --oneline origin/<기본 브랜치>..HEAD`로 들어갈 커밋을 본다. 커밋이 없으면 알리고 끝낸다.
 - 기본 브랜치보다 뒤처져 있으면 알린다. 합치거나 리베이스할지는 사용자가 정한다.
 - `gh pr view --json number,url,state`로 이 브랜치에 열린 PR이 있는지 본다.
+- 이슈에 `AC-N` 완료 조건이 있는데 검증 결과를 넘겨받지 않았으면, 먼저 검증할지 묻는다. (`verify-issue`가 있으면 그것을 권한다)
 
 ### Step 2. 본문 쓰기
 

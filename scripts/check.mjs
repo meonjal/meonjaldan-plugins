@@ -66,7 +66,7 @@ function checkSkillReferences(dir, pluginName) {
     const word = new RegExp(`(?<![a-z-])${name}(?![a-z-])`);
     for (const file of files) {
       readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
-        if (word.test(line)) errors.push(`${relative(root, file)}:${i + 1}: 없는 스킬 "${name}"을 언급합니다`);
+        if (word.test(line) && !line.includes('스킬이 없')) errors.push(`${relative(root, file)}:${i + 1}: 없는 스킬 "${name}"을 언급합니다`);
       });
     }
   }
