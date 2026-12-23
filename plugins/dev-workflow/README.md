@@ -1,8 +1,8 @@
 # dev-workflow
 
-이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 18개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. 흐름을 이끄는 스킬 7개와, 하나씩 따로 떼어 쓸 수 있는 작은 스킬 11개로 되어 있어요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
+이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 19개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. `go` 하나만 부르면 지금 상태를 보고 맞는 스킬로 보내 줘요. 그 아래에 흐름을 이끄는 스킬 7개와, 하나씩 따로 떼어 쓸 수 있는 작은 스킬 11개가 있어요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
 
-![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요. 각 단계 아래에는 불러 쓰는 작은 스킬이 적혀 있어요.](./assets/workflow.svg)
+![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요. 맨 위의 go가 지금 상태를 보고 맞는 단계로 보내요. 각 단계 아래에는 불러 쓰는 작은 스킬이 적혀 있어요.](./assets/workflow.svg)
 
 계획, 구현, 검증은 **각각 새 세션에서** 실행해요. 배포 확인은 머지한 세션에서 바로 이어서 해도 돼요. 구현한 세션이 자기 코드를 스스로 검증하면 놓치는 게 생기기 때문이에요.
 
@@ -24,7 +24,21 @@ codex plugin marketplace add meonjal/meonjaldan-plugins
 codex plugin add dev-workflow@meonjaldan
 ```
 
-이슈 하나를 처음부터 끝까지 진행하면 이런 순서예요. Codex에서는 `/dev-workflow:` 대신 `$`를 붙여요. 예: `$plan-issue`
+`go`만 부르면 돼요. 요청과 이슈·브랜치·PR 상태를 보고 지금 필요한 스킬을 골라 진행해요. Codex에서는 `/dev-workflow:` 대신 `$`를 붙여요. 예: `$go #11`
+
+```text
+/dev-workflow:go <기획서 링크> <디자인 링크>   # 계획: 이슈 #11이 만들어져요
+/dev-workflow:go 로그인 버튼이 두 번 눌려요     # 작은 수정: 가벼운 이슈를 만들어요
+
+# 새 세션
+/dev-workflow:go #11                           # 스펙이 확정됐으면 구현해요
+
+# 새 세션
+/dev-workflow:go #11                           # 구현이 끝났으면 검증하고, READY면 PR을 올려요
+                                               # NEEDS_FIX면 다음 go #11이 반려된 곳을 고쳐요
+```
+
+스킬을 직접 불러도 돼요. 이슈 하나를 처음부터 끝까지 진행하면 이런 순서예요.
 
 ```text
 /dev-workflow:plan-issue <기획서 링크> <디자인 링크>   # 이슈 #11이 만들어져요
@@ -43,13 +57,21 @@ codex plugin add dev-workflow@meonjaldan
 
 ## 스킬
 
+### 입구
+
+| 스킬 | 이럴 때 써요 | 결과 | 코드 수정 |
+| --- | --- | --- | --- |
+| [`go`](./skills/go/SKILL.md) | 어떤 스킬을 쓸지 모르거나 다음 단계를 이어 갈 때 | 고른 스킬과 이유 한 줄, 그 스킬 실행 | 안 해요 (고르기만 해요) |
+
+`go`는 한 번에 스킬 하나만 고르고, 고른 스킬의 승인 절차는 그대로 거쳐요. `go`를 지워도 다른 스킬은 그대로 동작해요.
+
 ### 흐름 스킬
 
 이슈 하나를 처음부터 끝까지 끌고 가는 스킬이에요. 세부 작업은 아래 작은 스킬의 방식으로 해요.
 
 | 스킬 | 이럴 때 써요 | 결과 | 코드 수정 |
 | --- | --- | --- | --- |
-| [`plan-issue`](./skills/plan-issue/SKILL.md) | 기획서와 시안으로 이슈를 만들거나, 답변을 받아 스펙을 확정할 때 | GitHub 이슈, 필요하면 ADR | 안 해요 |
+| [`plan-issue`](./skills/plan-issue/SKILL.md) | 기획서와 시안으로 이슈를 만들거나, 답변을 받아 스펙을 확정할 때. 버그·작은 수정은 가벼운 이슈로 만들어요 | GitHub 이슈, 필요하면 ADR | 안 해요 |
 | [`implement-issue`](./skills/implement-issue/SKILL.md) | 확정된 이슈를 구현하거나 `NEEDS_FIX`를 고칠 때 | 작업 브랜치와 커밋 | 해요 |
 | [`figma-ui-sync`](./skills/figma-ui-sync/SKILL.md) | 화면을 시안과 똑같이 맞출 때 | 맞춘 UI, 토큰 대조표, 비교 스크린샷 | 해요 |
 | [`multi-review`](./skills/multi-review/SKILL.md) | 버그·구조·보안과 성능·테스트를 깊게 볼 때 | `P0`~`P2` 결함 목록 | 안 해요 |
@@ -119,7 +141,8 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | 완료 조건 `AC-1`~`AC-N` | 계획 | 구현, 검증 |
 | `Out of Scope` | 계획 | 구현, 검증 |
 | `status:needs-spec`, `status:spec-approved` | 계획 | 구현, 검증 |
-| `READY`, `NEEDS_FIX`와 고칠 파일 위치 | 검증 | 구현 |
+| `READY`, `NEEDS_FIX` | 검증 | 구현 |
+| 이슈 댓글 `## 검증 결과: NEEDS_FIX (N번째)`와 고칠 파일 위치 표 | 검증 | 구현, `go` |
 | `### 예시 표`, `### 시나리오` ([형식](./skills/spec-examples/references/format.md)) | `spec-examples` | `examples-to-tests`, `test-guard` |
 | `### 분석 이벤트` 표 | `event-spec` | 구현, 검증 |
 | `확인 스레드` 줄 (채널과 `ts`) | `ask-team` | `ask-team` (답글 읽기) |
@@ -147,6 +170,6 @@ Figma 링크에는 `node-id`가 있어야 해요. Figma에서 화면을 선택�
 
 - **먼저 물어봐요.** 이슈 생성, 푸시, PR 생성, 배포 태그, 댓글, 메시지 전송은 내용을 보여 주고 승인을 받은 뒤에 해요.
 - **`main`에 직접 커밋하지 않아요.** 항상 작업 브랜치에서 구현하고 git hook을 건너뛰지 않아요.
-- **끝없이 고치지 않아요.** 같은 검사가 3번 실패하면 멈추고 원인을 알려요. 화면 비교 후 수정은 2번까지만 해요.
+- **끝없이 고치지 않아요.** 같은 검사가 3번 실패하면 멈추고 원인을 알려요. 화면 비교 후 수정은 2번까지만 해요. 같은 이슈가 검증에서 3번 반려되면 더 고치지 않고 스펙을 다시 봐요.
 - **테스트 기대값은 몰래 바꾸지 않아요.** 구현 중 기존 테스트의 기대값을 바꾸거나 skip해야 하면 멈추고 승인받아요.
 - **추측으로 통과시키지 않아요.** 검증 결과에는 파일 위치나 실행 결과를 근거로 붙여요.
