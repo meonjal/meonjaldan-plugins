@@ -1,6 +1,6 @@
 # dev-workflow
 
-이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 10개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
+이슈를 정리하고, 구현하고, 검증해서 PR을 만들기까지를 스킬 18개로 나눈 플러그인이에요. 머지한 뒤 배포할지 묻는 것까지 해요. 흐름을 이끄는 스킬 7개와, 하나씩 따로 떼어 쓸 수 있는 작은 스킬 11개로 되어 있어요. Claude Code와 Codex에서 똑같이 쓸 수 있어요.
 
 ![dev-workflow 전체 흐름: plan-issue로 이슈를 확정하고 implement-issue로 구현한 뒤 verify-issue로 검증해요. READY면 PR을 만들고 NEEDS_FIX면 구현으로 돌아가요. PR을 머지하면 release-after-merge가 배포할지 물어요.](./assets/workflow.svg)
 
@@ -43,6 +43,10 @@ codex plugin add dev-workflow@meonjaldan
 
 ## 스킬
 
+### 흐름 스킬
+
+이슈 하나를 처음부터 끝까지 끌고 가는 스킬이에요. 세부 작업은 아래 작은 스킬의 방식으로 해요.
+
 | 스킬 | 이럴 때 써요 | 결과 | 코드 수정 |
 | --- | --- | --- | --- |
 | [`plan-issue`](./skills/plan-issue/SKILL.md) | 기획서와 시안으로 이슈를 만들거나, 답변을 받아 스펙을 확정할 때 | GitHub 이슈, 필요하면 ADR | 안 해요 |
@@ -51,12 +55,29 @@ codex plugin add dev-workflow@meonjaldan
 | [`multi-review`](./skills/multi-review/SKILL.md) | 버그·구조·보안과 성능·테스트를 깊게 볼 때 | `P0`~`P2` 결함 목록 | 안 해요 |
 | [`diff-brief`](./skills/diff-brief/SKILL.md) | 무엇이 바뀌었는지 빠르게 훑을 때 | 파일별 한 줄 요약 | 안 해요 |
 | [`verify-issue`](./skills/verify-issue/SKILL.md) | 완료 조건을 확인하고 PR을 올릴 때 | `READY` 또는 `NEEDS_FIX` 보고서, PR | 안 해요 |
-| [`spec-examples`](./skills/spec-examples/SKILL.md) | 완료 조건을 사람이 검토할 예시로 풀어 쓸 때 | 이슈의 예시 표(입력 → 기대 결과)와 시나리오 | 안 해요 |
-| [`examples-to-tests`](./skills/examples-to-tests/SKILL.md) | 예시를 테스트로 옮길 때 | 표 기반 테스트, 시나리오 테스트 | 테스트만 써요 |
-| [`test-guard`](./skills/test-guard/SKILL.md) | 테스트가 몰래 약해졌는지 볼 때 | 기대값 변경·삭제·skip 목록과 예시 대조 | 안 해요 |
 | [`release-after-merge`](./skills/release-after-merge/SKILL.md) | PR을 머지한 뒤 배포할지 정할 때 | 앱 변경 확인, 승인 후 버전 태그와 배포 결과 | 안 해요 (태그만 달아요) |
 
-`spec-examples`, `examples-to-tests`, `test-guard`는 예시를 쓰고, 테스트로 옮기고, 지키는 세 단계예요. 서로 이슈의 `### 예시 표`와 `### 시나리오`로만 이어져서 하나씩 따로 써도 되고, 계획·구현·검증 스킬 없이도 동작해요. 반대로 이 셋을 지워도 계획·구현·검증은 그대로 돌아가요.
+### 작은 스킬
+
+한 가지 일만 하는 스킬이에요. 흐름 스킬이 불러 쓰지만, 직접 불러도 되고 이 폴더만 다른 곳에 복사해도 동작해요.
+
+| 스킬 | 이럴 때 써요 | 결과 | 코드 수정 | 불러 쓰는 곳 |
+| --- | --- | --- | --- | --- |
+| [`ask-team`](./skills/ask-team/SKILL.md) | PM·디자이너에게 확인 질문을 보내거나 답글을 읽을 때 | 보낸 질문과 스레드 위치, 읽어 온 답 | 안 해요 | `plan-issue` |
+| [`event-spec`](./skills/event-spec/SKILL.md) | 추적할 분석 이벤트를 정하고 카탈로그를 맞출 때 | 이벤트 표, 카탈로그 상태 | 카탈로그 문서만 써요 | `plan-issue`, `verify-issue` |
+| [`write-adr`](./skills/write-adr/SKILL.md) | 되돌리기 어려운 기술 결정을 기록할 때 | ADR 문서와 인덱스 | 문서만 써요 | `plan-issue` |
+| [`spec-examples`](./skills/spec-examples/SKILL.md) | 완료 조건을 사람이 검토할 예시로 풀어 쓸 때 | 이슈의 예시 표(입력 → 기대 결과)와 시나리오 | 안 해요 | `plan-issue` |
+| [`examples-to-tests`](./skills/examples-to-tests/SKILL.md) | 예시를 테스트로 옮길 때 | 표 기반 테스트, 시나리오 테스트 | 테스트만 써요 | `implement-issue` |
+| [`test-guard`](./skills/test-guard/SKILL.md) | 테스트가 몰래 약해졌는지 볼 때 | 기대값 변경·삭제·skip 목록과 예시 대조 | 안 해요 | `verify-issue`, `multi-review` |
+| [`quality-gates`](./skills/quality-gates/SKILL.md) | CI와 같은 검사를 로컬에서 돌릴 때 | 검사 결과표 (고치기 모드는 3번까지 수정) | 모드에 따라요 | `implement-issue`, `verify-issue`, `figma-ui-sync` |
+| [`scoped-commit`](./skills/scoped-commit/SKILL.md) | 변경을 영역별 커밋으로 나눌 때 | Conventional Commits 커밋 | 안 해요 (커밋만 해요) | `implement-issue` |
+| [`open-pr`](./skills/open-pr/SKILL.md) | 브랜치를 푸시하고 PR을 올리거나 갱신할 때 | PR 또는 변경 요약 댓글 | 안 해요 | `verify-issue` |
+| [`token-map`](./skills/token-map/SKILL.md) | 시안 값과 디자인 토큰을 맞출 때 | 토큰 대조표 | 안 해요 | `figma-ui-sync` |
+| [`visual-qa`](./skills/visual-qa/SKILL.md) | 실제 화면이 시안과 같은지 볼 때 | 비교 스크린샷과 불일치 목록 (고치기 모드는 2번까지 수정) | 모드에 따라요 | `figma-ui-sync`, `verify-issue` |
+
+작은 스킬을 지워도 흐름 스킬은 그대로 돌아가요. 흐름 스킬이 "그 스킬이 없으면" 할 일을 짧게 적어 두었기 때문이에요. 반대로 흐름 스킬 없이 작은 스킬만 써도 돼요.
+
+`spec-examples`, `examples-to-tests`, `test-guard`는 예시를 쓰고, 테스트로 옮기고, 지키는 세 단계예요. 서로 이슈의 `### 예시 표`와 `### 시나리오`로만 이어져요.
 
 Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`를 불러 "배포할까요?"를 물어요. 앱 코드가 안 바뀐 머지(CI·문서만)면 배포할 게 없다고만 알려요. Codex에는 훅이 없어서 "배포해줘"라고 말하면 돼요.
 
@@ -100,10 +121,15 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | `status:needs-spec`, `status:spec-approved` | 계획 | 구현, 검증 |
 | `READY`, `NEEDS_FIX`와 고칠 파일 위치 | 검증 | 구현 |
 | `### 예시 표`, `### 시나리오` ([형식](./skills/spec-examples/references/format.md)) | `spec-examples` | `examples-to-tests`, `test-guard` |
+| `### 분석 이벤트` 표 | `event-spec` | 구현, 검증 |
+| `확인 스레드` 줄 (채널과 `ts`) | `ask-team` | `ask-team` (답글 읽기) |
+| `관련 ADR` 줄 | `write-adr` | 구현, 검증 |
+| 검사 결과표 | `quality-gates` | 검증 보고서, `open-pr` |
+| 토큰 대조표 (`실측` 칸은 `visual-qa`가 채워요) | `token-map` | `visual-qa`, 검증 |
 
 - **하나만 가져가기**: `skills/<스킬>/` 폴더를 통째로 복사해요.
 - **빼기**: 폴더를 지우고 `node scripts/check.mjs`를 실행해요. 지운 스킬을 아직 언급하는 곳을 알려 줘요.
-- **넣기**: `skills/<스킬>/SKILL.md`를 만들고 이 문서의 [스킬](#스킬) 표에 소개를 추가해요.
+- **넣기**: `skills/<스킬>/SKILL.md`를 만들고 이 문서의 [스킬](#스킬) 표에 소개를 추가해요. 다른 스킬에서 부를 때는 "`<스킬>`의 방식으로 … (그 스킬이 없으면: …)"처럼 없을 때 할 일도 함께 적어요.
 
 ## 준비물
 

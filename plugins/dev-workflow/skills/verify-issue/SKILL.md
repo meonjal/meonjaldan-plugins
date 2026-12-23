@@ -19,7 +19,7 @@ description: >
    - 현재 실행 환경 제약(예: 헤드리스 서버에서 GUI 시뮬레이터/브라우저 미지원)으로 실동작만 못 돌린 항목은 정적·단위·빌드 검증 근거가 충분할 때 **`SKIPPED (환경 제약)`**으로 표기한다.
 3. **미커밋/untracked 파일과 생성물 일치를 반드시 점검한다.** untracked 신규 파일도 감사 대상에 포함하되, `READY` 판정 후 Push/PR 전에는 **clean working tree(모든 변경 커밋 완료)**가 필수다.
 4. **사용자 확인 없이 `git push`, `gh pr create`, `gh pr comment`를 실행하지 않는다.** 감사 보고서를 먼저 제시하고 사용자 승인을 받은 뒤 실행한다.
-5. **레퍼런스 경로**: `references/report-and-pr-template.md`는 현재 작업 레포가 아니라 **이 스킬이 설치된 디렉토리(`SKILL.md`와 같은 위치)** 기준이다. Step 3(감사 보고서)와 Step 4(PR 생성/갱신) 시점에 읽어 사용한다.
+5. **레퍼런스 경로**: `references/report-template.md`는 현재 작업 레포가 아니라 **이 스킬이 설치된 디렉토리(`SKILL.md`와 같은 위치)** 기준이다. Step 3(감사 보고서) 시점에 읽어 사용한다.
 
 ## Pre-flight Check
 1. **Git 상태 및 기준 브랜치 확인**:
@@ -47,13 +47,12 @@ description: >
 - **경계·토큰·리소스 무결성**: 모듈 경계 위반, UI 하드코딩(색·간격·폰트 크기), 생성물 불일치, 추가된 에셋/리소스의 번들 등록 및 컴파일 가능 여부 확인
 
 ### Step 2. CI 게이트 직접 실행
-레포의 `.github/workflows/ci.yml`과 프로젝트 매니페스트를 참고해 핵심 검증 명령을 직접 실행한다.
-- 포맷·문서·경계·계약 검사 (레포에 존재하는 항목 모두)
-- `lint`, `typecheck`, `test`, `build` (영향 프로젝트 전체)
+`quality-gates`의 **보고만 모드**로 레포의 검증 명령을 직접 실행한다. 파일은 고치지 않는다. (그 스킬이 없으면: `.github/workflows/ci.yml`과 프로젝트 매니페스트를 참고해 포맷·문서·경계·계약 검사와 영향 프로젝트 전체의 `lint`, `typecheck`, `test`, `build`를 직접 실행한다.)
 - 해당 시 E2E 테스트 및 실동작 확인 (시뮬레이터, 로컬 서버, 브라우저 등 — 환경 제약으로 실행 불가하면 사유를 `SKIPPED`로 기록)
+- 시안이 있는 화면은 `visual-qa`의 **보고만 모드**로 실제 화면을 시안과 비교한다. (그 스킬이 없으면 실제 화면을 캡처해 시안과 나란히 확인한다.)
 
 ### Step 3. 독립 감사 보고서 출력
-이 스킬 디렉토리의 `references/report-and-pr-template.md` 포맷에 맞춰 보고한다.
+이 스킬 디렉토리의 `references/report-template.md` 포맷에 맞춰 보고한다.
 - **AC-1 ~ AC-N 판정표** (`PASS` / `SKIPPED (환경 제약)` / `PARTIAL` / `FAIL` + 근거)
 - **CI 게이트 실행 결과표**
 - **결함 목록** (Blocker vs 경미한 개선 권장)
@@ -62,8 +61,7 @@ description: >
   - 하나라도 `FAIL`/`PARTIAL`이거나 CI 실패, 또는 미커밋 변경 잔존 → **`NEEDS_FIX`** (*"`implement-issue #<번호>`로 지적 항목을 수정한 뒤 다시 `verify-issue #<번호>`를 실행하세요."* 안내)
 
 ### Step 4. PR 생성 또는 기존 PR 갱신 (`READY` 판정 + 사용자 승인 시)
-1. 미푸시 커밋이 있으면 사용자 확인 후 `git push -u origin <현재 브랜치>` 실행
-2. `gh` 미사용 환경이면 PR 제목·본문(또는 재검증 코멘트)을 채팅에 복붙용 마크다운으로 출력하고 종료한다. `gh`가 가능하면 `gh pr view --json number,url,state`로 현재 브랜치에 열린 PR이 이미 있는지 확인한다.
-   - **기존 열린 PR 없음**: 레포의 `.github/pull_request_template.md`(없으면 `references/report-and-pr-template.md`) 포맷으로 `gh pr create --title "..." --body-file - <<'EOF'` 실행 (`Closes #<번호>` + AC/CI 검증 결과 + 수동 확인 항목 포함)
-   - **기존 열린 PR 있음**: `gh pr comment <PR번호> --body-file - <<'EOF'`로 재검증 감사 결과 요약 코멘트 등록
-3. 생성 또는 갱신된 PR URL을 출력한다. 이슈에 분석 이벤트가 있고 레포 루트 `.dev-workflow.md`의 `이벤트 카탈로그`가 접근 가능한 외부 DB(Notion 등)를 가리키면, 사용자 확인 후 `Event Name` 기준으로 행을 Upsert(`Implemented` / `Verified` + PR 링크 + JSON 예시)하고 종료한다. (접근할 수 없으면 복붙용 표 출력, 외부 카탈로그 설정이 없으면 생략)
+1. `open-pr #<번호>`의 방식으로 PR을 만들거나 갱신한다. 감사 보고서의 AC 판정과 CI 결과, 수동 확인 항목을 넘겨 본문의 검증 결과에 넣는다.
+   - 그 스킬이 없으면: 사용자 확인 후 미푸시 커밋을 `git push -u origin <현재 브랜치>`로 올리고, `gh pr view --json number,url,state`로 열린 PR을 확인한다. 없으면 레포의 `.github/pull_request_template.md` 형식으로 `gh pr create --title "..." --body-file - <<'EOF'`를 실행하고(`Closes #<번호>` + AC/CI 검증 결과 + 수동 확인 항목 포함), 있으면 `gh pr comment <PR번호> --body-file -`로 재검증 결과를 댓글로 남긴다. `gh`를 못 쓰면 제목과 본문을 복붙용으로 출력한다.
+2. 생성 또는 갱신된 PR URL을 출력한다.
+3. 이슈에 분석 이벤트가 있으면 `event-spec #<번호>`의 "카탈로그 맞추기"로 코드·이슈·카탈로그를 대조하고, 사용자 확인 후 카탈로그 상태를 올린다. (그 스킬이 없으면: 레포 루트 `.dev-workflow.md`의 `이벤트 카탈로그`가 접근 가능한 외부 DB를 가리킬 때 `Event Name` 기준으로 `Implemented` / `Verified`와 PR 링크를 반영하고, 접근할 수 없으면 복붙용 표를 출력한다.)
