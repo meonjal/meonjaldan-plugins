@@ -27,6 +27,7 @@ Codex에서는 `codex plugin add feed-maker@meonjaldan`을 실행해요.
 ├── config.yaml     색·폰트·로고, 무드·말투·캐릭터 규칙
 ├── content/        장별 문구와 캡션 (JSON)
 ├── screens/        앱 화면 (375×812, 3배율 PNG)
+├── device/         앱 화면을 감싸는 폰 목업 (선택)
 ├── characters/     캐릭터나 제품 이미지 (투명 PNG)
 └── out/            결과 (커밋하지 않음)
 ```

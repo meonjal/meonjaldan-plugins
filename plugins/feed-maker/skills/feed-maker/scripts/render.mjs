@@ -56,6 +56,20 @@ const photos = (p) => p ? `<div class="photos" style="top:${p.y}px;height:${p.h}
 // 한 장에 둘이 같이 있는 그림이면 1개, 따로 있는 그림이면 2개를 넣는다.
 const hero = (s) => !s.characters?.length ? '' : `<div class="hero n${s.characters.length}">${s.characters.map((c) => `<img src="${ch(c)}">`).join('')}</div>`
 
+// 앱 화면을 폰에 넣는다. config의 device가 있으면 그 목업 이미지를, 없으면 검은 테두리를 쓴다.
+const D = brand.device
+if (D && !(Array.isArray(D.screen) && D.screen.length === 4)) fail('config.yaml의 device.screen은 [x, y, 너비, 높이]예요')
+const phone = (s) => `<div class="phone"><div class="screen"><img src="${url(brand.screens, s.screen)}">${photos(s.photos)}${photos(s.photos2)}</div>${
+  D ? `<img class="bezel" src="${url(D.frame)}">` : ''}</div>`
+// 목업 화면 375pt에 맞춘 배율과 위치. 마스크는 파일 경로로는 안 읽혀서 data URL로 넣는다
+const deviceCss = () => {
+  const [x, y, w, h] = D.screen, k = 375 / w, size = (f) => fs.readFileSync(f).subarray(16, 24)
+  const png = size(path.join(dir, D.frame)), fw = png.readUInt32BE(0), fh = png.readUInt32BE(4)
+  return `.phone{position:absolute;top:356px;left:50%;transform:translateX(-50%);zoom:1.3;width:${fw * k}px;height:${fh * k}px;filter:drop-shadow(0 23px 27px rgba(${C.shadow},.3))}
+.screen{position:absolute;left:${x * k}px;top:${y * k - (812 - h * k) / 2}px;width:375px;height:812px;overflow:hidden;background:#f1f1f3;-webkit-mask:url(data:image/png;base64,${fs.readFileSync(new URL(url(D.mask))).toString('base64')}) 0 0/100% 100% no-repeat}
+.bezel{position:absolute;inset:0;width:100%;height:100%}`
+}
+
 const body = {
   cover: (s) => `<div class="eyebrow fit">${esc(s.eyebrow)}</div><h1 class="fit">${esc(s.title)}</h1>
     <p class="sub fit">${esc(s.sub)}</p>${hero(s)}`,
@@ -76,10 +90,10 @@ const body = {
   // 공지 한 장: 제목, 폰, 캐릭터.
   notice: (s) => `<div class="eyebrow fit">${esc(s.eyebrow)}</div><h1 class="fit">${esc(s.title)}</h1>
     <p class="sub fit">${esc(s.sub)}</p>
-    <div class="phone"><div class="screen"><img src="${url(brand.screens, s.screen)}">${photos(s.photos)}</div></div>
+    ${phone(s)}
     ${s.character ? `<img class="stand ${s.characterSide}" src="${ch(s.character)}">` : ''}`,
   feature: (s) => `<h1 class="fit">${esc(s.title)}</h1>
-    <div class="phone"><div class="screen"><img src="${url(brand.screens, s.screen)}">${photos(s.photos)}${photos(s.photos2)}</div></div>
+    ${phone(s)}
     ${s.character ? `<img class="side ${s.characterSide}" src="${ch(s.character)}">` : ''}
     ${(s.callouts ?? []).map((c) => `<div class="callout fit ${c.side}" style="top:${c.y}px">${esc(c.text)}</div>`).join('')}`,
 }
@@ -110,8 +124,8 @@ h1{position:relative;font:400 104px/1.18 Title;white-space:pre;width:max-content
 .hero.n2 img{width:auto;height:590px;margin-bottom:-34px}
 .hero.n2 img:last-child{height:430px;margin-left:-62px}
 .feature h1{font-size:92px;padding-top:78px}
-.phone{position:absolute;top:356px;left:50%;transform:translateX(-50%);padding:13px;border-radius:72px;background:#191a1f;box-shadow:0 30px 70px rgba(${C.shadow},.32)}
-.screen{position:relative;width:375px;height:812px;zoom:1.3;border-radius:46px;overflow:hidden;background:#f1f1f3}
+${D ? deviceCss() : `.phone{position:absolute;top:356px;left:50%;transform:translateX(-50%);padding:13px;border-radius:72px;background:#191a1f;box-shadow:0 30px 70px rgba(${C.shadow},.32)}
+.screen{position:relative;width:375px;height:812px;zoom:1.3;border-radius:46px;overflow:hidden;background:#f1f1f3}`}
 .screen>img{width:100%;height:100%;display:block}
 .photos{position:absolute;left:28px;width:332px;overflow:hidden;background:#fff;display:flex;gap:8px}
 .photos i{flex:none;width:108px;height:108px;border-radius:9px;background:linear-gradient(135deg,${C.photo.join(',')});overflow:hidden}

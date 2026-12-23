@@ -43,7 +43,7 @@ description: >
 
 - 한 장에 메시지 하나만 담는다. 표지만 봐도 무슨 이야기인지 알 수 있어야 한다.
 - 캐릭터는 `config.yaml`에 적힌 쓰임에 맞는 파일을 고른다. 맞는 포즈가 없으면 있는 것으로 먼저 만들고, 새 포즈가 필요하다고 알린다([references/characters.md](references/characters.md)).
-- 화면이 필요하면 `screens/`에 있는 것을 먼저 쓴다. 없으면 Figma 프레임을 375×812, 3배율 PNG로 받는다.
+- 화면이 필요하면 `screens/`에 있는 것을 먼저 쓴다. 없으면 Figma 프레임을 375×812, 3배율 PNG로 받는다. 폰 테두리는 `config.yaml`의 `device` 목업을 쓰고, 없으면 기본 검은 테두리를 쓴다.
 
 ### 3. 이미지 만들기
 

@@ -17,6 +17,10 @@ fonts:
 logo: TODO
 images: images # 제품 이미지 (배경이 투명한 PNG)
 screens: screens
+# device: # 앱 화면을 감싸는 폰 목업. 없으면 검은 테두리를 쓴다
+#   frame: device/phone.png # 화면 자리가 투명한 틀
+#   mask: device/phone-screen.png # 화면 모양. 불투명한 곳만 보인다
+#   screen: [x, y, 너비, 높이] # 틀 이미지 안의 화면 위치 px
 line: none # 장을 넘겨도 이어지는 곡선 색
 calloutRadius: 24
 
