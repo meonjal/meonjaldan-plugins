@@ -53,7 +53,7 @@ description: >
 2. **읽을 것**:
    - `gh issue view <번호> --json state,labels,body,comments`
    - `git branch -a`에서 이 이슈의 작업 브랜치, `git log --oneline origin/<기본 브랜치>..<브랜치>`
-   - `gh pr list --search "<번호>" --state all --json number,state,headRefName,mergedAt`
+   - `gh pr list --head <작업 브랜치> --state all --json number,state,mergedAt,createdAt,comments` (브랜치를 못 찾았으면 본문에 `#<번호>`가 있는 PR을 찾는다)
    - `git status --porcelain`
 3. **위에서부터 처음 맞는 줄로 정한다.**
 
@@ -65,7 +65,8 @@ description: >
 | `## 검증 결과: NEEDS_FIX` 댓글이 있고 그 뒤 커밋이 없음 | `implement-issue #<번호>` (반려 수정) |
 | 스펙 확정, 작업 브랜치나 커밋이 없음 | `implement-issue #<번호>` |
 | 작업 브랜치에 커밋 안 된 변경이 있음 | `implement-issue #<번호>` (이어서) |
-| 커밋이 있고 PR이 없거나, 마지막 검증 뒤 새 커밋이 있음 | `verify-issue #<번호>` |
+| 커밋이 있고 PR이 없음 | `verify-issue #<번호>` |
+| PR이 열려 있고, 마지막 커밋이 PR 생성과 PR의 마지막 검증 댓글보다 나중임 | `verify-issue #<번호>` (재검증) |
 | PR이 열려 있고 그 뒤 새 커밋이 없음 | 머지를 기다리는 중이라고 알린다. 리뷰가 필요하면 `multi-review`를 권한다 |
 
 `gh`를 못 쓰면 이슈 본문과 현재 단계를 물어서 정한다.
@@ -74,4 +75,5 @@ description: >
 
 - 고른 스킬과 이유를 한 줄로 알리고 그 스킬의 `SKILL.md`를 읽어 절차대로 진행한다.
 - 고른 스킬이 설치되어 있지 않으면 그 단계에서 할 일을 한 줄로 알리고 멈춘다.
+- 고른 스킬이 마지막에 다른 스킬 이름으로 다음 단계를 안내하면(예: "`verify-issue #11`로 진행하세요"), 사용자가 부를 수 있는 `hori #11`로 바꿔 말한다.
 - 끝나면 다음 단계를 한 줄로 알린다. 예: "다음은 새 세션에서 `hori #11`을 부르면 검증으로 이어져요."
