@@ -131,6 +131,7 @@ Claude Code에서는 `gh pr merge`로 머지하면 훅이 `release-after-merge`�
 | `READY`, `NEEDS_FIX` | 검증 | 구현 |
 | 이슈 댓글 `## 검증 결과: NEEDS_FIX (N번째)`와 고칠 파일 위치 표 | 검증 | 구현, `hori` |
 | `### 예시 표`, `### 시나리오` ([형식](./skills/spec-examples/references/format.md)) | `spec-examples` | `examples-to-tests`, `test-guard` |
+| 예시별 결과표 (예시 → 테스트 → 결과) | 검증 | `open-pr` (PR 본문) |
 | `### 분석 이벤트` 표 | `event-spec` | 구현, 검증 |
 | `확인 스레드` 줄 (채널과 `ts`) | `ask-team` | `ask-team` (답글 읽기) |
 | `관련 ADR` 줄 | 계획, `write-adr` | 구현 |
